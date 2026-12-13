@@ -119,7 +119,7 @@ def capture(path):
     check(len(packed)>=4,'missing textures or references')
     report={'meshes':len(obs),'vertices':sum(len(o.data.vertices) for o in obs.values()),'packed':packed,'layers':edits}
     print(report)
-    (OUT/'master.json').write_text(json.dumps(report,indent=2),encoding='utf8')
+    (OUT/'master.json').write_text(json.dumps(report,indent=2),encoding='utf8',newline='\n')
     np.savez_compressed(OUT/'retouch.npz',**writes)
 if '--capture' in args:capture(Path(args[args.index('--capture')+1]))
 else:capture(build())

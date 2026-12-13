@@ -1,6 +1,8 @@
 * text=auto
 *.ts text eol=lf
 *.mjs text eol=lf
+*.js text eol=lf
+*.html text eol=lf
 *.py text eol=lf
 *.css text eol=lf
 *.json text eol=lf
@@ -12,7 +14,7 @@
 *.md text eol=lf
 *.yaml text eol=lf
 *.forma text eol=lf
-release/Moling-Sculpt.html binary
+release/Moling-Sculpt.html binary !eol
 *.png binary
 *.ps1 text eol=crlf
 *.cs text eol=crlf

@@ -23,6 +23,7 @@
     "character:edit-test": "python tools/atelier/edit_check.py",
     "character:still": "python tools/still/build.py",
     "character:review": "python tools/still/review.py",
+    "character:pack": "python tools/still/build.py --pack",
     "character:gallery": "node tools/atelier/gallery.mjs"
   },
   "dependencies": {

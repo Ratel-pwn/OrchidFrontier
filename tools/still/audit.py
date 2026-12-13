@@ -60,6 +60,6 @@ def audit():
         vertices=master['vertices'],meshes=len(stats),triangles=sum(v['tris'] for v in stats.values()),
         retouch_roundtrip_max_mm=least,reference_chin=y0,model_chin_interval=chin,front_half_widths=widths,review=flags)
     print(json.dumps(report,indent=2))
-    (out/'comparison.json').write_text(json.dumps(report,indent=2))
+    (out/'comparison.json').write_text(json.dumps(report,indent=2),encoding='utf8',newline='\n')
     if flags:print('Review before publishing: '+', '.join(flags))
 if __name__=='__main__':audit()

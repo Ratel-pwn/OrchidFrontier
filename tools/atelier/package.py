@@ -42,6 +42,8 @@ for p in ('output/atelier/Moling.blend','output/atelier/blender-check.png','outp
           'output/motion/motion.json','output/motion/expressions.png','output/motion/gallery.png',
           'output/market/probe.json','output/playwright/results.json','output/forma/report.json'):
     files.add(Path(p))
+for ref in ('sendagaya_shino.json','hairsample_female.json'):
+    files.add(Path('output/still/references')/ref)
 for pat in ('output/forma/*.forma','output/stage09/*.jpg','output/npr/verified/*.png','output/npr/verified/results.json'):
     files.update(Path('.').glob(pat))
 for stem in ('face','back','academy','profile','vial','hairpin'):

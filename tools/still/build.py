@@ -104,7 +104,7 @@ def build(args):
         call('node','tools/still/check.mjs')
         if sha(LIVE)!=digest:raise RuntimeError('Runtime model changed during build')
         receipt=review.snapshot(ROOT,draft=True)
-        (OUT/review.RECEIPT).write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf8')
+        (OUT/review.RECEIPT).write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf8',newline='\n')
     except BaseException:
         if previous is not None:
             if previous:EDIT.write_bytes(previous)

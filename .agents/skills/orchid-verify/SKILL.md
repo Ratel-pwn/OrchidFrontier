@@ -9,7 +9,7 @@ description: 核验默翎的静态整模、原画对照与工程包，或复验�
 
 - 先执行 `npm run character:review`。它只读核对原画、基准、修形、交付模型、对照页和对照图。失败时查首个不一致文件，区分有意改稿和混用旧文件。保留手工修改，按 `orchid-sculpt` 修正和复建，避免直接改摘要。回归命令为 `python tools/still/test_review.py -v`。
 - 实际打开 `release/Moling-Sculpt.html` 和 `output/still` 的十二张图。全身和侧面检查脚掌、鞋跟与轮廓，俯视切换裸头与带发，放大下睑、耳钩、手套和衣饰。程序通过后仍有可见偏差，回到源文件修正并复拍。只要求检查或整理时保留造型。
-- 出工程包运行 `npm run character:still -- --pack`。以 `release/Moling-Sculpt-SHA256SUMS.txt` 检查归档和交付文件。已要求推送时比对上游分支与本地提交，再从干净检出运行只读检查。只在要求清理时删除确认淘汰的发行物与自动备份。保留对照页所需的 `art/moling/still/previous.glb`、当前两套交付和独立手改稿。
+- 出工程包运行 `npm run character:pack`，确认本次日志包含 `Workshop CRC OK`。以 `release/Moling-Sculpt-SHA256SUMS.txt` 检查归档和交付文件。已要求推送时比对上游分支与本地提交，再从干净检出运行只读检查。只在要求清理时删除确认淘汰的发行物与自动备份。保留对照页所需的 `art/moling/still/previous.glb`、当前两套交付和独立手改稿。
 
 ## 游戏入游与验收
 
