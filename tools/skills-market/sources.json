@@ -1,0 +1,67 @@
+{
+  "checked": "2026-12-13",
+  "vendors": [
+    {
+      "repository": "https://github.com/arjun988/blender-skills",
+      "commit": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+      "license": "MIT",
+      "localRoot": "arjun988",
+      "upstreamRoot": ".claude/skills",
+      "sha256": {
+        "LICENSE": "693a17a74eacc8ad849d248356fba7fab357b0bef5c94f783029033ab2d950d7",
+        "character-artist/SKILL.md": "bf51f1a2be3e8804b83a7ef97278e37308870aaff81c7aa2a3e012ff8c837054",
+        "rigging/SKILL.md": "a5469b3a46f46e659b17e0afd0fb0b1c41751e60246205af785d1dc316a32f9a",
+        "cloth-sim/SKILL.md": "adc458f300a734c647ff3d4f83ea8c06fbb73859f0be89693d7057848175ea22",
+        "anime-style/SKILL.md": "db0cd6332505265cca20828f5a4042db8fb5db5751fb3fc020c49b97f31ea74f",
+        "hair-groom/SKILL.md": "e812c1c8a205515a811dbbd405e2529250bacee7726e8efa222bbd5b58400476",
+        "anime-style/references/anime-proportion.md": "da1491ff6ab873a6b3caf0d61be916d667fc50c5a8cb6f45259c1cf13d13aee1",
+        "anime-style/references/cel-shader-setup.md": "33358afbcd5a35a5768d206ee84d771369ef6d7542443cc6da652a677cd34c49",
+        "character-artist/references/body-proportions.md": "1e4b4259377a3e3d75047609ad54455978a5ac0fb44ef1e83765ebf18bc5be54",
+        "character-artist/references/facial-topology.md": "4374fbe740605e9b736d92c15a51371e3bb8a068f32d4a3eb21d73a47a400d8e",
+        "cloth-sim/references/bake-targets.md": "b22280b49535d0adb569cc8ae8d9787c3816a7b6f34ef0277d00845d06a5da58",
+        "cloth-sim/references/cloth-settings-presets.md": "ab3b21ac096692aaeba8699d609afcd5ee9d2431af719fb8aac1ed5b70bc0515",
+        "cloth-sim/references/pin-and-collide.md": "2a67fb37f134ea44df0c2790d33b75c6f9aabc1229338fe367f466fc9abb12d6",
+        "hair-groom/references/cinematic-vs-game.md": "038314ddd43e5488df1c2fb989cea30376f2e97a8ea280299bdc42d0ceeae684",
+        "hair-groom/references/groom-flow-regions.md": "b7324d260b110ee3806ed148ab5ba689ac481778964d54fe51b69cc34dfe6959",
+        "hair-groom/references/hair-card-atlas.md": "0644d49318c0cd12a75790e9b1041051916360fedb01fe4f703d250cb87b2e0f",
+        "references/asset-pipeline.md": "f395dd0ca860c8021743b96fdb5d04af97d578cdfba3e7b2630cd5a56cfa8d05",
+        "rigging/references/humanoid-rig.md": "975f962367b681d879273671fbc26c111bbfd370eb2751bee3f6ea6a045659b8",
+        "rigging/references/mechanical-rig.md": "d6f9cbb73e44f0e54ec1d31ededf58b48c9a016ffc7051b6a543f083ef42410c"
+      }
+    },
+    {
+      "repository": "https://github.com/CloudAI-X/threejs-skills",
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "license": "MIT",
+      "localRoot": "CloudAI-X",
+      "upstreamRoot": "skills",
+      "sha256": {
+        "LICENSE": "d26f12fa1a0e03fd5aa4d3cbf05262a9f1c684672d0864abac78b3bbb12b268c",
+        "threejs-animation/SKILL.md": "0ab1b79cb977a1b5b03b247f9ef677acc76c3ee80d42904afb1b66838a19c481",
+        "threejs-shaders/SKILL.md": "8dc55ed6cc348abaad60851ae9f3f5ebcc6e3027dd7f7a55acc1832c73f11bca",
+        "threejs-performance/SKILL.md": "dacbf6a43ed280bdfcda2ce9fcf7a3f0ae54c25ed264e62f6e9a0117d6534285"
+      }
+    },
+    {
+      "repository": "https://github.com/cesartevisual/threejs-skills",
+      "commit": "b7d31cb4a05806ace4143fb33f840e51fc871827",
+      "license": "MIT",
+      "localRoot": "cesartevisual",
+      "upstreamRoot": "skills",
+      "sha256": {
+        "LICENSE": "01ec0c5bcde294bfe55837fe35d4a0369f9ed2427c0560b0c9f92763eecd8eb3",
+        "threejs-testing/SKILL.md": "cf79cab0f131478327a4498ed2ef5ef3e7487fc624693e0f7f6115b5166aadd8"
+      }
+    }
+  ],
+  "packages": [
+    {
+      "name": "forma-3d",
+      "version": "0.4.6",
+      "license": "GPL-3.0-or-later",
+      "source": "https://github.com/wrong-nebula/sculta/blob/48d3a9879a6b3662c47b7647edee0e91d1ef3d6c/SKILL.md",
+      "path": "node_modules/forma-3d/SKILL.md",
+      "sha256": "1fecc6ccaaf4ff0e6635016dd5e3b8fc47b72bd5b849712ced8e364043f21f45"
+    }
+  ]
+}

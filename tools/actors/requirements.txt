@@ -1,0 +1,5 @@
+numpy==2.3.4
+scipy==1.18.1
+Pillow==12.1.1
+embreex==4.4.0.post1
+scikit-image==0.25.2

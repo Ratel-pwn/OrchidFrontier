@@ -1,0 +1,4 @@
+interface:
+  display_name: "头脸与发束建模"
+  short_description: "调整默翎头脸、发际线、鬓角和长发，使用 Blender 可编辑细分控制网格，生成出战与鉴赏两种精度。"
+  default_prompt: "$orchid-sculpt 调整刘海分缝并复查默翎的正面、四分之三与侧面。"

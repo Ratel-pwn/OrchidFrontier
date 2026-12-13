@@ -1,0 +1,40 @@
+{
+  "meshes": 92,
+  "vertices": 825373,
+  "packed": [
+    "brocade",
+    "expressions.png",
+    "locks",
+    "turnaround.png"
+  ],
+  "layers": {
+    "01_Cranium__skin": {
+      "edited": 14494,
+      "max_mm": 1.928222417831421
+    },
+    "02_Eye-1__ink": {
+      "edited": 7205,
+      "max_mm": 0.6933212280273438
+    },
+    "02_Eye-1__light": {
+      "edited": 480,
+      "max_mm": 0.08666515350341797
+    },
+    "02_Eye1__ink": {
+      "edited": 7205,
+      "max_mm": 0.6933212280273438
+    },
+    "02_Eye1__light": {
+      "edited": 480,
+      "max_mm": 0.12350082397460938
+    },
+    "07_Curtains__hair": {
+      "edited": 1826,
+      "max_mm": 1.0527372360229492
+    },
+    "07_Curtains__locks": {
+      "edited": 5706,
+      "max_mm": 1.6862154006958008
+    }
+  }
+}

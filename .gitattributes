@@ -1,0 +1,18 @@
+* text=auto
+*.ts text eol=lf
+*.mjs text eol=lf
+*.py text eol=lf
+*.css text eol=lf
+*.json text eol=lf
+*.glb binary
+*.blend binary
+*.npz binary
+*.jpg binary
+*.ico binary
+*.md text eol=lf
+*.yaml text eol=lf
+*.forma text eol=lf
+release/Moling-Sculpt.html binary
+*.png binary
+*.ps1 text eol=crlf
+*.cs text eol=crlf

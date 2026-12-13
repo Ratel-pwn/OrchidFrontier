@@ -1,0 +1,4 @@
+interface:
+  display_name: "绑定、表情与动态"
+  short_description: "校验默翎的骨架、GLB 面部形态键、眨眼、挂点、附加摆动与鉴赏时间轴。"
+  default_prompt: "$orchid-motion 逐个查看默翎的五种表情，测试动作切换与暂停。"

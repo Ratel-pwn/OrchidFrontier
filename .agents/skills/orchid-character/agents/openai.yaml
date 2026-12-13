@@ -1,0 +1,4 @@
+interface:
+  display_name: "二次元角色制作"
+  short_description: "串联原画、Blender 建模、Forma 饰件、卡通渲染、表情绑定及游戏验收。适用于《幽兰边境》默翎、OrchidFrontier 的角色制作、复建或整体验证。"
+  default_prompt: "$orchid-character 用默翎跑完角色制作流程，打开实际的特写、侧背和动作画面，指出与设定的差距。"

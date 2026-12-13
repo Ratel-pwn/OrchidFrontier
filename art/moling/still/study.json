@@ -1,0 +1,156 @@
+{
+  "name": "默翎",
+  "height": 1720,
+  "ref": {
+    "body": {
+      "file": "art/moling/turnaround.png",
+      "size": [
+        1672,
+        941
+      ],
+      "centres": [
+        268,
+        627,
+        1103
+      ],
+      "top": 12,
+      "floor": 906,
+      "chin": 122,
+      "eyes": 79,
+      "knot": 307,
+      "boot": 661
+    },
+    "face": {
+      "file": "art/moling/expressions.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "centres": [
+        270,
+        678,
+        1144
+      ],
+      "top": 14,
+      "chin": 388,
+      "eyes": 234,
+      "nose": 294,
+      "mouth": 330
+    }
+  },
+  "head": {
+    "scale": [
+      0.751,
+      0.802,
+      0.814
+    ],
+    "chin": 1514.6,
+    "pupil": 38.3,
+    "eyeTurn": 48.9,
+    "lidBlend": 5.8,
+    "hairWidth": 0.883,
+    "iris": [
+      10.85,
+      10.83
+    ],
+    "profile": [
+      [
+        1452,
+        0
+      ],
+      [
+        1460,
+        2.6
+      ],
+      [
+        1477,
+        -1
+      ],
+      [
+        1483,
+        -1.5
+      ],
+      [
+        1489,
+        1
+      ],
+      [
+        1498,
+        -1
+      ],
+      [
+        1505,
+        1
+      ],
+      [
+        1512,
+        3.6
+      ],
+      [
+        1523,
+        1.7
+      ],
+      [
+        1538,
+        -0.5
+      ],
+      [
+        1559,
+        0
+      ],
+      [
+        1702,
+        0
+      ]
+    ]
+  },
+  "dress": {
+    "belt": 1152,
+    "hem": 98,
+    "slit": -75,
+    "flare": 312,
+    "boot": 472,
+    "lastLength": 202
+  },
+  "palette": {
+    "skin": "ffe0d2",
+    "brow": "704754",
+    "iris": "68338e",
+    "irisLight": "eeb4ff",
+    "glove": "352842",
+    "velvet": "312049",
+    "cloth": "51357c",
+    "accent": "9c497a",
+    "trim": "bf5980",
+    "silver": "eedbe6",
+    "jade": "22bfad",
+    "hair": [
+      "49345e",
+      "a384b4",
+      "ffe1f7",
+      "e4bce3"
+    ]
+  },
+  "views": {
+    "full": [
+      838,
+      1810
+    ],
+    "portrait": [
+      1565,
+      324
+    ],
+    "torso": [
+      1290,
+      610
+    ],
+    "detail": [
+      1095,
+      372
+    ],
+    "hem": [
+      489,
+      1020
+    ]
+  }
+}

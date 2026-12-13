@@ -1,0 +1,42 @@
+{
+  "name": "orchid-frontier",
+  "version": "0.10.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5185",
+    "build": "npm run check && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4185",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "smoke": "node tools/smoke.mjs",
+    "world:test": "node tools/routes.mjs",
+    "actors:test": "node tools/actors/check.mjs",
+    "forma": "node tools/actors/forma.mjs",
+    "actors:build": "npm run forma && python tools/actors/make.py && python tools/actors/warden.py",
+    "desktop": "npm run build && pwsh -NoProfile -File desktop/build.ps1 -Verify",
+    "reel": "node tools/reel.mjs",
+    "verify": "npm run build && npm test && npm run world:test && npm run actors:test && npm run smoke",
+    "format": "prettier --write src tests tools/*.mjs tools/actors/*.mjs index.html package.json tsconfig.json vite.config.ts",
+    "character": "python tools/atelier/pipeline.py",
+    "character:setup": "pwsh -NoProfile -File tools/atelier/bootstrap.ps1",
+    "character:edit-test": "python tools/atelier/edit_check.py",
+    "character:still": "python tools/still/build.py",
+    "character:gallery": "node tools/atelier/gallery.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/three": "0.185.4",
+    "forma-3d": "0.4.6",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "playwright": "^1.55.0",
+    "pngjs": "7.0.0",
+    "prettier": "3.5.3",
+    "tsx": "^4.20.5",
+    "typescript": "~5.8.2",
+    "vite": "^6.3.5"
+  }
+}

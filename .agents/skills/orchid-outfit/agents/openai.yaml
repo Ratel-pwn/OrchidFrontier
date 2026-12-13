@@ -1,0 +1,4 @@
+interface:
+  display_name: "服装、配饰与装配"
+  short_description: "用 Blender 制作裙摆并通过 Forma 构建镂空金属、簪饰与瓶身，组装默翎的 GLB 和完整 Blender 角色。"
+  default_prompt: "$orchid-outfit 重建默翎的服装和配饰，检查跑步时的穿插。"

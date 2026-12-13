@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#171829" />
+    <title>灵数奇缘 · 幽兰边境</title>
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="./art/cover.png" as="image" />
+  </head>
+  <body>
+    <main id="frontier">
+      <canvas id="view" aria-label="幽兰边境"></canvas>
+      <section id="home">
+        <div id="cover"></div>
+        <div id="petals"></div>
+        <header id="home-tools"></header>
+        <div class="intro">
+          <div class="brand">
+            <div class="crest"></div>
+            <h1><span>灵</span>数<span>奇</span>缘</h1>
+            <div class="chapter"><i></i>幽兰边境<i></i></div>
+          </div>
+          <nav id="journey"></nav>
+        </div>
+        <button id="credits" data-action="credits">制作与鸣谢</button>
+      </section>
+      <section id="hud" hidden></section>
+      <section id="studio" hidden></section>
+      <aside id="panel" hidden></aside>
+      <div id="toast" role="status"></div>
+      <div id="loader" hidden>
+        <img src="./mark.svg" alt="" />
+        <div id="loadtext">前往幽兰草学院</div>
+        <progress id="loadbar" max="100"></progress>
+      </div>
+      <noscript>请启用 JavaScript 后再进入幽兰边境。</noscript>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

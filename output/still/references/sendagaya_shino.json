@@ -1,0 +1,1485 @@
+{
+  "name": "千駄ヶ谷篠",
+  "author": "VRoidプロジェクト",
+  "license": "Other",
+  "license_url": "https://hub.vroid.com/license?allowed_to_use_user=everyone&characterization_allowed_user=everyone&corporate_commercial_use=allow&credit=unnecessary&modification=allow&personal_commercial_use=profit&redistribution=allow&sexual_expression=allow&version=1&violent_expression=allow",
+  "sha256": "f11b2648e7e588ae171ad1c32e465f84e5b130b1d1789e3a3702946c0981d2a9",
+  "surfaces": [
+    {
+      "mesh": "Face.baked",
+      "extent_mm": [
+        42.599998474121094,
+        27.0,
+        39.900001525878906
+      ],
+      "material": "F00_000_00_FaceMouth_00_FACE",
+      "points": 396,
+      "triangles": 496,
+      "boundary": 274,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "OPAQUE"
+    },
+    {
+      "mesh": "Face.baked",
+      "extent_mm": [
+        134.10000610351562,
+        35.599998474121094,
+        25.100000381469727
+      ],
+      "material": "F00_000_00_EyeWhite_00_EYE",
+      "points": 74,
+      "triangles": 96,
+      "boundary": 48,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "OPAQUE"
+    },
+    {
+      "mesh": "Face.baked",
+      "extent_mm": [
+        188.5,
+        53.79999923706055,
+        39.70000076293945
+      ],
+      "material": "F00_000_00_FaceEyeline_00_FACE",
+      "points": 304,
+      "triangles": 384,
+      "boundary": 196,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "BLEND"
+    },
+    {
+      "mesh": "Face.baked",
+      "extent_mm": [
+        174.1999969482422,
+        43.70000076293945,
+        32.099998474121094
+      ],
+      "material": "F00_000_00_FaceEyelash_00_FACE",
+      "points": 168,
+      "triangles": 224,
+      "boundary": 100,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "BLEND"
+    },
+    {
+      "mesh": "Face.baked",
+      "extent_mm": [
+        154.0,
+        40.099998474121094,
+        29.899999618530273
+      ],
+      "material": "F00_000_00_FaceBrow_00_FACE",
+      "points": 124,
+      "triangles": 160,
+      "boundary": 80,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "BLEND"
+    },
+    {
+      "mesh": "Face.baked",
+      "extent_mm": [
+        115.69999694824219,
+        39.599998474121094,
+        13.899999618530273
+      ],
+      "material": "F00_000_00_EyeIris_00_EYE",
+      "points": 126,
+      "triangles": 192,
+      "boundary": 56,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Face.baked",
+      "extent_mm": [
+        115.80000305175781,
+        39.5,
+        13.600000381469727
+      ],
+      "material": "F00_000_00_EyeHighlight_00_EYE",
+      "points": 128,
+      "triangles": 192,
+      "boundary": 60,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "BLEND"
+    },
+    {
+      "mesh": "Face.baked",
+      "extent_mm": [
+        185.5,
+        233.1999969482422,
+        123.69999694824219
+      ],
+      "material": "F00_000_00_Face_00_SKIN",
+      "points": 592,
+      "triangles": 1064,
+      "boundary": 122,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_OutlineWidthTexture",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "OPAQUE"
+    },
+    {
+      "mesh": "Face.baked",
+      "extent_mm": [
+        217.5,
+        66.5,
+        42.900001525878906
+      ],
+      "material": "F00_000_00_Face_00_SKIN",
+      "points": 186,
+      "triangles": 278,
+      "boundary": 86,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_OutlineWidthTexture",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "OPAQUE"
+    },
+    {
+      "mesh": "Face.baked",
+      "extent_mm": [
+        102.9000015258789,
+        28.399999618530273,
+        12.600000381469727
+      ],
+      "material": "F00_000_00_EyeExtra_01_EYE",
+      "points": 50,
+      "triangles": 64,
+      "boundary": 32,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "BLEND"
+    },
+    {
+      "mesh": "Body.baked",
+      "extent_mm": [
+        1050.699951171875,
+        1315.4000244140625,
+        222.0
+      ],
+      "material": "F00_001_01_Body_00_SKIN",
+      "points": 2418,
+      "triangles": 4360,
+      "boundary": 470,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Body.baked",
+      "extent_mm": [
+        172.0,
+        113.9000015258789,
+        201.89999389648438
+      ],
+      "material": "F00_001_01_Body_00_SKIN",
+      "points": 508,
+      "triangles": 844,
+      "boundary": 164,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Body.baked",
+      "extent_mm": [
+        1384.0,
+        42.0,
+        120.30000305175781
+      ],
+      "material": "F00_001_01_Body_00_SKIN",
+      "points": 1580,
+      "triangles": 2302,
+      "boundary": 790,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Body.baked",
+      "extent_mm": [
+        185.5,
+        201.39999389648438,
+        155.6999969482422
+      ],
+      "material": "F00_001_01_Body_00_SKIN",
+      "points": 142,
+      "triangles": 226,
+      "boundary": 56,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Body.baked",
+      "extent_mm": [
+        516.5,
+        481.29998779296875,
+        244.39999389648438
+      ],
+      "material": "F00_001_01_Tops_01_CLOTH",
+      "points": 1424,
+      "triangles": 2065,
+      "boundary": 739,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Body.baked",
+      "extent_mm": [
+        130.3000030517578,
+        74.69999694824219,
+        45.400001525878906
+      ],
+      "material": "F00_001_01_Accessory_01_CLOTH",
+      "points": 215,
+      "triangles": 214,
+      "boundary": 166,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Body.baked",
+      "extent_mm": [
+        395.8999938964844,
+        334.29998779296875,
+        291.5
+      ],
+      "material": "F00_001_01_Bottoms_01_CLOTH",
+      "points": 742,
+      "triangles": 700,
+      "boundary": 662,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Body.baked",
+      "extent_mm": [
+        186.60000610351562,
+        91.5999984741211,
+        215.89999389648438
+      ],
+      "material": "F00_001_01_Shoes_01_CLOTH",
+      "points": 544,
+      "triangles": 540,
+      "boundary": 492,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Body.baked",
+      "extent_mm": [
+        196.10000610351562,
+        244.0,
+        212.8000030517578
+      ],
+      "material": "F00_000_HairBack_00_HAIR",
+      "points": 225,
+      "triangles": 394,
+      "boundary": 54,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "BLEND"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        41.5,
+        137.0,
+        98.5999984741211
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 104,
+      "triangles": 124,
+      "boundary": 76,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        36.5,
+        134.5,
+        101.0
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 104,
+      "triangles": 124,
+      "boundary": 76,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        25.600000381469727,
+        135.0,
+        98.19999694824219
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 104,
+      "triangles": 124,
+      "boundary": 76,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        42.29999923706055,
+        136.89999389648438,
+        88.5
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 104,
+      "triangles": 124,
+      "boundary": 76,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        66.9000015258789,
+        138.60000610351562,
+        91.69999694824219
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 104,
+      "triangles": 124,
+      "boundary": 76,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        49.900001525878906,
+        124.19999694824219,
+        78.0
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 92,
+      "triangles": 108,
+      "boundary": 68,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        67.19999694824219,
+        136.10000610351562,
+        84.4000015258789
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 104,
+      "triangles": 124,
+      "boundary": 76,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        83.5,
+        169.39999389648438,
+        72.30000305175781
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 122,
+      "triangles": 148,
+      "boundary": 88,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        95.5999984741211,
+        186.60000610351562,
+        61.70000076293945
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 134,
+      "triangles": 164,
+      "boundary": 96,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        65.0999984741211,
+        137.3000030517578,
+        92.30000305175781
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 104,
+      "triangles": 124,
+      "boundary": 76,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        97.5999984741211,
+        162.1999969482422,
+        56.20000076293945
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 128,
+      "triangles": 156,
+      "boundary": 92,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        90.5999984741211,
+        191.10000610351562,
+        66.5
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 134,
+      "triangles": 164,
+      "boundary": 96,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        119.19999694824219,
+        366.6000061035156,
+        87.69999694824219
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 536,
+      "triangles": 700,
+      "boundary": 364,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        93.9000015258789,
+        271.1000061035156,
+        71.69999694824219
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 416,
+      "triangles": 540,
+      "boundary": 284,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        66.19999694824219,
+        326.29998779296875,
+        83.69999694824219
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 458,
+      "triangles": 596,
+      "boundary": 312,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        95.9000015258789,
+        347.29998779296875,
+        60.599998474121094
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 488,
+      "triangles": 636,
+      "boundary": 332,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        103.9000015258789,
+        353.3999938964844,
+        94.0
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 518,
+      "triangles": 676,
+      "boundary": 352,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        49.900001525878906,
+        288.79998779296875,
+        53.599998474121094
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 386,
+      "triangles": 500,
+      "boundary": 264,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        103.0999984741211,
+        307.3999938964844,
+        74.80000305175781
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 470,
+      "triangles": 612,
+      "boundary": 320,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        185.10000610351562,
+        430.6000061035156,
+        59.5
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 260,
+      "triangles": 332,
+      "boundary": 180,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        180.5,
+        460.20001220703125,
+        69.5
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 272,
+      "triangles": 348,
+      "boundary": 188,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        174.89999389648438,
+        485.1000061035156,
+        109.5999984741211
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 284,
+      "triangles": 364,
+      "boundary": 196,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        152.5,
+        505.6000061035156,
+        150.10000610351562
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 296,
+      "triangles": 380,
+      "boundary": 204,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        111.5999984741211,
+        525.5999755859375,
+        173.6999969482422
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 302,
+      "triangles": 388,
+      "boundary": 208,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        55.70000076293945,
+        530.9000244140625,
+        184.6999969482422
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 308,
+      "triangles": 396,
+      "boundary": 212,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        48.70000076293945,
+        525.9000244140625,
+        186.5
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 302,
+      "triangles": 388,
+      "boundary": 208,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        80.4000015258789,
+        511.6000061035156,
+        182.60000610351562
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 296,
+      "triangles": 380,
+      "boundary": 204,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        114.0,
+        490.6000061035156,
+        168.0
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 284,
+      "triangles": 364,
+      "boundary": 196,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        136.8000030517578,
+        464.20001220703125,
+        144.5
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 272,
+      "triangles": 348,
+      "boundary": 188,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        157.6999969482422,
+        434.3999938964844,
+        112.4000015258789
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 260,
+      "triangles": 332,
+      "boundary": 180,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        126.5,
+        427.0,
+        117.4000015258789
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 248,
+      "triangles": 316,
+      "boundary": 172,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        123.19999694824219,
+        454.6000061035156,
+        131.3000030517578
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 260,
+      "triangles": 332,
+      "boundary": 180,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        113.5999984741211,
+        476.29998779296875,
+        146.0
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 272,
+      "triangles": 348,
+      "boundary": 188,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        115.9000015258789,
+        504.0,
+        182.10000610351562
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 326,
+      "triangles": 420,
+      "boundary": 224,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        85.30000305175781,
+        538.7000122070312,
+        169.39999389648438
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 308,
+      "triangles": 396,
+      "boundary": 212,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        31.100000381469727,
+        552.0,
+        173.0
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 314,
+      "triangles": 404,
+      "boundary": 216,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        34.5,
+        556.5999755859375,
+        174.60000610351562
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 314,
+      "triangles": 404,
+      "boundary": 216,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        62.29999923706055,
+        552.2000122070312,
+        175.1999969482422
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 314,
+      "triangles": 404,
+      "boundary": 216,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        71.19999694824219,
+        539.2999877929688,
+        173.10000610351562
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 308,
+      "triangles": 396,
+      "boundary": 212,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        93.0999984741211,
+        519.2000122070312,
+        168.89999389648438
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 296,
+      "triangles": 380,
+      "boundary": 204,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        110.80000305175781,
+        494.1000061035156,
+        160.60000610351562
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 278,
+      "triangles": 356,
+      "boundary": 192,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        123.69999694824219,
+        465.3999938964844,
+        148.5
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 266,
+      "triangles": 340,
+      "boundary": 184,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        131.5,
+        436.70001220703125,
+        136.6999969482422
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 248,
+      "triangles": 316,
+      "boundary": 172,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        162.1999969482422,
+        314.29998779296875,
+        71.4000015258789
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 470,
+      "triangles": 612,
+      "boundary": 320,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        182.8000030517578,
+        268.3999938964844,
+        66.30000305175781
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 464,
+      "triangles": 604,
+      "boundary": 316,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        156.60000610351562,
+        241.6999969482422,
+        118.4000015258789
+      ],
+      "material": "F00_000_Hair_00_HAIR_01",
+      "points": 228,
+      "triangles": 300,
+      "boundary": 154,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        30.299999237060547,
+        47.5,
+        43.79999923706055
+      ],
+      "material": "F00_000_Hair_00_HAIR_02",
+      "points": 86,
+      "triangles": 100,
+      "boundary": 64,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    },
+    {
+      "mesh": "Hair001.baked",
+      "extent_mm": [
+        35.5,
+        23.100000381469727,
+        49.70000076293945
+      ],
+      "material": "F00_000_Hair_00_HAIR_02",
+      "points": 86,
+      "triangles": 100,
+      "boundary": 64,
+      "uv": true,
+      "maps": [
+        "_BumpMap",
+        "_EmissionMap",
+        "_MainTex",
+        "_ShadeTexture",
+        "_SphereAdd"
+      ],
+      "shader": "VRM/MToon",
+      "alpha": "MASK"
+    }
+  ]
+}

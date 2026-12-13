@@ -1,0 +1,51 @@
+{
+  "id": "moling",
+  "name": "默翎",
+  "boards": {
+    "public/art/cover.png": [
+      1672,
+      941
+    ],
+    "art/moling/turnaround.png": [
+      1672,
+      941
+    ],
+    "art/moling/expressions.png": [
+      1536,
+      1024
+    ]
+  },
+  "design": [
+    "以封面为准。紫灰长卷发，额前偏分，双侧编发，青色叶簪，酒红坠耳。",
+    "立领和双层短披肩，银绣紫裙，前襟不对称，长侧裙片。",
+    "腰后蝴蝶扣，两瓶靠近腰后，右手持青色试剂。正背视图冲突时不重复摆放。"
+  ],
+  "guidesMm": {
+    "chin": 1454,
+    "eye": 1545,
+    "crown": 1715
+  },
+  "expressions": [
+    "Smile",
+    "Focus",
+    "Speak",
+    "Surprise",
+    "Concern"
+  ],
+  "actions": [
+    "idle",
+    "run",
+    "aim",
+    "inspect"
+  ],
+  "targets": {
+    "moling": {
+      "triangles": 210000,
+      "bytes": 8388608
+    },
+    "moling-hd": {
+      "triangles": 500000,
+      "bytes": 20971520
+    }
+  }
+}

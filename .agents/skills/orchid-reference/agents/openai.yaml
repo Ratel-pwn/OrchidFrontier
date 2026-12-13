@@ -1,0 +1,4 @@
+interface:
+  display_name: "角色设定与转面"
+  short_description: "为《幽兰边境》角色对齐原画、三视图、表情和配件位置。用于处理默翎的发色、脸型、左右不一致和图片交接。"
+  default_prompt: "$orchid-reference 核对默翎设定稿与封面中腰饰、发夹和脸部特征。"

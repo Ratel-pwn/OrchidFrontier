@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>默翎 · 造型对照</title>
+<style>
+:root{--ink:#392d44;--line:#ddcfcd;--plum:#65476f;--paper:#fffdfa;--field:#fcf4eb}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:14px/1.5 "Microsoft YaHei",system-ui,sans-serif}
+main{display:flex;flex-direction:column;height:100dvh;min-height:420px}
+header,footer,nav,section,article,fieldset,aside{display:flex;align-items:center}
+header,footer{padding:16px clamp(14px,3vw,54px);justify-content:space-between;gap:18px}
+header{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line)}
+h1{font:600 25px/1 "Songti SC",SimSun,serif;letter-spacing:.16em;margin:0;white-space:nowrap;display:flex;align-items:center;gap:13px}
+svg{width:28px;height:38px}
+nav,aside{gap:16px;justify-content:center;flex-wrap:wrap}
+fieldset{padding:3px;background:#f3eeed;gap:1px;margin:0;border:0;border-radius:8px;min-width:max-content}
+button{border:none;cursor:pointer;padding:8px 14px;border-radius:6px;font:inherit;color:inherit;background:none;white-space:nowrap}
+button:hover{background:#ebdfe3}
+button[aria-pressed=true]{background:var(--plum);color:white}
+button:focus-visible{outline:2px solid #b39059}
+button:disabled{opacity:.34;cursor:default}
+[hidden]{display:none!important}
+section{flex:1;min-height:0;background:var(--field);position:relative;overflow:hidden}
+article{flex:1;height:100%;min-width:0;position:relative;justify-content:center;overflow:hidden}
+article+article{border-left:1px solid var(--line)}
+#stage{position:absolute;inset:0;cursor:grab}
+#stage:active{cursor:grabbing}
+canvas{display:block}
+#paper{width:100%;height:100%}
+#ref{overflow:hidden}
+.lab{position:absolute;top:16px;left:24px;color:#62495f;font-size:13px;letter-spacing:.12em;font-weight:600;pointer-events:none;background:#fcf4ebdb;padding:4px 8px;border-radius:5px}
+.row{display:flex;align-items:center;gap:8px}
+.line{border:1px solid #d8cacf}
+input{width:118px;accent-color:var(--plum)}
+small{font-size:12px;color:#826f7b}
+#busy{position:absolute;text-align:center;inset:48% 0 auto;color:#764f69;pointer-events:none}
+.merged #ref{position:absolute;inset:0;z-index:2;pointer-events:none}
+.merged #ref .lab{display:none}
+.merged #model{border-left:0}
+#stage canvas{transform-origin:50% 50%}
+@media(max-width:1420px){header,footer{padding:10px 14px;gap:9px;flex-wrap:wrap}nav,aside{gap:8px}button{padding:7px 10px}small{display:none}}
+@media(max-width:1060px){nav{order:3;width:100%}}
+@media(max-width:910px){main{min-height:520px}h1{font-size:21px}svg{width:21px;height:29px}nav{order:3;width:100%}body{font-size:13px}
+button{padding:6px 9px}.lab{left:6px;top:7px;padding:2px 4px;font-size:11px}section{flex-direction:column}article{width:100%}article+article{border-left:0;border-top:1px solid var(--line)}.merged #model{border:0}footer{justify-content:center;padding:7px 10px}input{width:78px}}
+@media(max-width:560px){
+ #scale{display:grid;grid-template-columns:repeat(5,1fr);width:100%;min-width:0}
+ header{padding:7px 11px;gap:6px}nav{gap:6px}
+ button{padding:5px 7px}#angles button{min-width:54px}
+}
+</style>
+<main>
+<header>
+<h1><svg viewBox="0 0 32 44" fill="none" stroke="#825d7c" stroke-width="1.45"><path d="M16 1Q35 21 16 43Q-3 21 16 1Z"/><path d="M16 9Q28 22 16 35Q4 22 16 9Z" fill="#8dc4ba"/><path d="M9 17L2 22L9 27M23 17L30 22L23 27"/></svg>默翎</h1>
+<nav>
+<fieldset id="scale" aria-label="构图"><button data-view="face">头像</button><button data-view="crown">头顶</button><button data-view="eyes">眼睛</button><button data-view="ear">耳饰</button><button data-view="body">全身</button><button data-view="top">上衣</button><button data-view="detail">腰饰</button><button data-view="hands">手部</button><button data-view="boots">鞋靴</button><button data-view="shoes">鞋面</button></fieldset>
+<fieldset id="angles" aria-label="角度"><button data-angle="0">正面</button><button data-angle="44">斜侧</button><button data-angle="90">侧面</button><button data-angle="180">背面</button></fieldset>
+</nav>
+<fieldset aria-label="模型版本"><button id="old">上轮精雕</button><button id="now">本次精雕</button></fieldset>
+</header>
+<section>
+<article id="ref"><canvas id="paper"></canvas><span class="lab">原画</span></article>
+<article id="model"><div id="stage"></div><span id="tag" class="lab">精雕模型</span><div id="busy" role="status">正在载入模型…</div></article>
+</section>
+<footer>
+<div class="row"><button class="line" id="merge">原画叠加</button><input id="opacity" type="range" min="0" max="100" value="45" aria-label="原画不透明度" hidden></div>
+<small>拖动旋转　滚轮缩放　右键平移</small>
+<aside><button id="clay" class="line">灰模</button><button id="isolate" class="line">只看脸型</button><button class="line" id="reset">复位</button></aside>
+</footer>
+</main>
+<!--DATA-->
+<!--STUDIO-->
+</html>

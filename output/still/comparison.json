@@ -1,0 +1,228 @@
+{
+  "hooks": [
+    {
+      "side": -1,
+      "hook_through_lobe": true,
+      "crossings_mm": [
+        [
+          -49.598,
+          1560.361,
+          23.148
+        ],
+        [
+          -52.193,
+          1563.441,
+          27.477
+        ],
+        [
+          -52.951,
+          1563.61,
+          28.742
+        ]
+      ]
+    },
+    {
+      "side": 1,
+      "hook_through_lobe": true,
+      "crossings_mm": [
+        [
+          49.598,
+          1560.361,
+          23.148
+        ],
+        [
+          52.193,
+          1563.441,
+          27.477
+        ],
+        [
+          52.951,
+          1563.61,
+          28.742
+        ]
+      ]
+    }
+  ],
+  "eye": {
+    "x_mm": 35.66,
+    "slope_in_degrees": [
+      -1.93,
+      33.32
+    ],
+    "turn_span_mm": 4.588,
+    "peak_step_degrees": 2.77
+  },
+  "eye_mirrored": {
+    "x_mm": 35.66,
+    "slope_in_degrees": [
+      -1.93,
+      33.32
+    ],
+    "turn_span_mm": 4.588,
+    "peak_step_degrees": 2.77
+  },
+  "previous_eye": {
+    "x_mm": 36.28,
+    "slope_in_degrees": [
+      -2.12,
+      34.61
+    ],
+    "turn_span_mm": 0.0,
+    "peak_step_degrees": 24.18
+  },
+  "hair_span_px": {
+    "previous": {
+      "1656": 277.0,
+      "1620": 344.5,
+      "1595": 327.5
+    },
+    "current": {
+      "1656": 283.9,
+      "1620": 336.7,
+      "1595": 321.4
+    }
+  },
+  "vault": {
+    "previous": [
+      {
+        "y": 1620,
+        "hair_diagonal": 1.227,
+        "front_fraction": 0.672,
+        "back_fraction": 0.65
+      },
+      {
+        "y": 1640,
+        "hair_diagonal": 1.232,
+        "front_fraction": 0.672,
+        "back_fraction": 0.65
+      },
+      {
+        "y": 1660,
+        "hair_diagonal": 1.202,
+        "front_fraction": 0.672,
+        "back_fraction": 0.65
+      }
+    ],
+    "current": [
+      {
+        "y": 1620,
+        "hair_diagonal": 1.06,
+        "front_fraction": 0.643,
+        "back_fraction": 0.67
+      },
+      {
+        "y": 1640,
+        "hair_diagonal": 1.065,
+        "front_fraction": 0.593,
+        "back_fraction": 0.669
+      },
+      {
+        "y": 1660,
+        "hair_diagonal": 1.061,
+        "front_fraction": 0.601,
+        "back_fraction": 0.686
+      }
+    ]
+  },
+  "boots": {
+    "previous": [
+      {
+        "side": -1,
+        "span_mm": 272.92,
+        "front_y_mm": -1.311,
+        "heel_y_mm": 0.0,
+        "inner_edge_mm": 6.86,
+        "outside_mm": 85.81
+      },
+      {
+        "side": 1,
+        "span_mm": 272.92,
+        "front_y_mm": -1.311,
+        "heel_y_mm": 0.0,
+        "inner_edge_mm": 6.86,
+        "outside_mm": 85.81
+      }
+    ],
+    "current": [
+      {
+        "side": -1,
+        "span_mm": 202.44,
+        "front_y_mm": 0.0,
+        "heel_y_mm": -0.022,
+        "inner_edge_mm": 0.65,
+        "outside_mm": 73.87
+      },
+      {
+        "side": 1,
+        "span_mm": 202.06,
+        "front_y_mm": 0.0,
+        "heel_y_mm": -0.022,
+        "inner_edge_mm": 0.65,
+        "outside_mm": 73.67
+      }
+    ]
+  },
+  "model_sha256": "e941e3ed589521379a8332962b257ffc983ff35565285ddd2a1072f74b8487dc",
+  "reference_sha256": "071e6dac17f082bc634cabd47a13998f9eba7ce769054d4c15deb91d7954ac62",
+  "vertices": 825373,
+  "meshes": 92,
+  "triangles": 1609524,
+  "retouch_roundtrip_max_mm": 0.0,
+  "reference_chin": 388,
+  "model_chin_interval": [
+    387,
+    388
+  ],
+  "front_half_widths": [
+    {
+      "row": 330,
+      "left": 76,
+      "right": 75,
+      "half_width": 75,
+      "delta_px": -0.5
+    },
+    {
+      "row": 340,
+      "left": 68,
+      "right": 68,
+      "half_width": 68,
+      "delta_px": 0.0
+    },
+    {
+      "row": 350,
+      "left": 59,
+      "right": 58,
+      "half_width": 60,
+      "delta_px": 1.5
+    },
+    {
+      "row": 360,
+      "left": 47,
+      "right": 47,
+      "half_width": 49,
+      "delta_px": 2.0
+    },
+    {
+      "row": 370,
+      "left": 33,
+      "right": 33,
+      "half_width": 35,
+      "delta_px": 2.0
+    },
+    {
+      "row": 380,
+      "left": 19,
+      "right": 18,
+      "half_width": 22,
+      "delta_px": 3.5
+    },
+    {
+      "row": 385,
+      "left": 10,
+      "right": 10,
+      "half_width": 12,
+      "delta_px": 2.0
+    }
+  ],
+  "review": []
+}

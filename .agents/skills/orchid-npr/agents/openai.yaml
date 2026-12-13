@@ -1,0 +1,4 @@
+interface:
+  display_name: "角色卡通光照"
+  short_description: "处理《幽兰边境》角色的 Three.js 面部 SDF 阴影、发丝高光、材质和描边，复验动态光照。"
+  default_prompt: "$orchid-npr 检查默翎转头、逆光与特写时的面部阴影。"

@@ -1,0 +1,31 @@
+{
+  "shots": [
+    "studio",
+    "previous",
+    "test-eyes",
+    "test-ear",
+    "ear-side",
+    "test-top",
+    "test-crown",
+    "crown-plain",
+    "test-hands",
+    "hands-side",
+    "test-boots",
+    "test-shoes",
+    "shoes-front",
+    "test-face",
+    "tracing",
+    "isolated",
+    "oblique",
+    "profile",
+    "rear",
+    "pendant",
+    "clay-view",
+    "mobile",
+    "mobile-ear",
+    "mobile-crown",
+    "mobile-boots",
+    "mobile-trace"
+  ],
+  "errors": []
+}
