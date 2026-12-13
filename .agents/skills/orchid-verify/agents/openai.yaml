@@ -1,4 +1,4 @@
 interface:
-  display_name: "角色入游与验收"
-  short_description: "复验《幽兰边境》的模型尺寸、glTF、WebGL、实际游戏和 Windows 离线包，定位角色性能或接入回归。"
-  default_prompt: "$orchid-verify 核验默翎两档 GLB、运行截图和桌面包。"
+  display_name: "角色交付与验收"
+  short_description: "核对默翎静态整模和原画对照资料，或复验两档入游模型与桌面包。"
+  default_prompt: "$orchid-verify 核对默翎静态整模、对照页及同轮实拍，指出缺失或不一致之处。"

@@ -40,7 +40,7 @@ npm run dev
 
 ## 默翎静态精雕
 
-下载工程后，双击 [原画与模型对照页](release/Moling-Sculpt.html) 即可离线转动模型。用 Blender 4.5 打开 [静态整模](release/Moling-Sculpt.blend) 继续雕刻，或用其他三维工具查看 [分件 GLB](release/Moling-Sculpt.glb)。[静态精雕指南](docs/静态精雕.md) 包含回写与重建方法。
+下载工程后，双击 [原画与模型对照页](release/Moling-Sculpt.html) 即可离线转动模型。用 Blender 4.5 打开 [静态整模](release/Moling-Sculpt.blend) 继续雕刻，或用其他三维工具查看 [分件 GLB](release/Moling-Sculpt.glb)。[静态精雕指南](docs/静态精雕.md) 包含回写与重建方法。执行 `npm run character:review` 可核对模型与对照资料是否配套，需要 Python 3.12。
 
 [全身对照](output/still/lineup.png) · [眼睑](output/still/eyes.png) · [俯视头型](output/still/crown.png) · [鞋靴](output/still/shoes.png)
 

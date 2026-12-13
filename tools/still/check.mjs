@@ -2,6 +2,7 @@ import {chromium} from 'playwright'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import {createHash} from 'node:crypto'
 const dest='output/still/'
 const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL||'chrome'})
 const page=await browser.newPage({viewport:{width:1200,height:740}})
@@ -19,7 +20,10 @@ async function save(file){
 }
 const toggle=async id=>{await page.locator('#'+id).click();assert.equal(await page.locator('#'+id).getAttribute('aria-pressed'),'true')}
 try{
- await page.goto(pathToFileURL(process.argv[2]||dest+'Moling-Sculpt.html').href)
+ const filename=process.argv[2]||dest+'Moling-Sculpt.html'
+ const hashPage=()=>createHash('sha256').update(fs.readFileSync(filename)).digest('hex')
+ const page_sha256=hashPage()
+ await page.goto(pathToFileURL(filename).href)
  await page.evaluate(()=>window.shown)
  await save('studio')
  await toggle('old');await save('previous')
@@ -64,6 +68,7 @@ try{
  await page.locator('[data-view="face"]').click()
  await toggle('merge');await save('mobile-trace')
  assert.deepEqual(errors,[])
- fs.writeFileSync(dest+'viewer.json',JSON.stringify({shots,errors},null,2))
+ assert.equal(hashPage(),page_sha256,'offline file changed during review')
+ fs.writeFileSync(dest+'viewer.json',JSON.stringify({shots,errors,page_sha256},null,2))
  console.log(shots)
 }finally{await browser.close()}

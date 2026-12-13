@@ -22,6 +22,7 @@
     "character:setup": "pwsh -NoProfile -File tools/atelier/bootstrap.ps1",
     "character:edit-test": "python tools/atelier/edit_check.py",
     "character:still": "python tools/still/build.py",
+    "character:review": "python tools/still/review.py",
     "character:gallery": "node tools/atelier/gallery.mjs"
   },
   "dependencies": {
