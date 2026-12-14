@@ -3,6 +3,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { AnimationMixer, Vector3, Box3 } from 'three'
 import { resolve } from 'node:path'
 import { readFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 
 import { PNG } from 'pngjs'
@@ -63,16 +64,37 @@ for (const name of names.length
     const json = JSON.parse(buf.subarray(20, 20 + buf.readUInt32LE(12)).toString())
     assert.equal(json.asset.extras.forma, '0.4.6')
     const counts = json.asset.extras.instances
-    assert(counts.glass >= 1 && counts.tincture === counts.glass && counts.bezel >= 1)
+    assert(
+      counts.glass >= 1 && counts.tincture === counts.glass && (name.startsWith('moling') || counts.bezel >= 1),
+    )
     if (name.startsWith('moling')) {
-      assert.equal(Object.keys(counts).length, name.endsWith('-hd') ? 17 : 16)
-      assert.equal(counts.glass, 3)
+      const master = await readFile(new URL('../../release/Moling-Sculpt.glb', import.meta.url))
+      assert.equal(json.asset.extras.sculptSha256, createHash('sha256').update(master).digest('hex'))
+      assert.equal(json.asset.extras.rig, 'Moling.2')
+      assert.equal(json.asset.extras.studyLayers, 107)
+      assert.equal(counts.glass, 1)
+      assert.equal(json.asset.extras.beltPhials, 2)
+      for (const joint of ['Bottle0', 'Bottle1', 'Gaze-1', 'Gaze1', 'Tip-1_0', 'Tip1_4', 'Curl1', 'Curl-1']) {
+        assert(scene.getObjectByName(joint)?.isBone, joint)
+      }
+      assert.equal(json.skins[0].joints.length, 58)
       assert(json.asset.extras.blenderSurfaces >= 29)
       assert(Number.isFinite(json.asset.extras.maxHeadEditMm))
       const face = json.meshes.find((m) => m.name === 'Face')
-      assert.deepEqual(face.extras.targetNames, ['Smile', 'Focus', 'Speak', 'Surprise', 'Concern'])
-      assert(face.primitives.every((p) => p.targets?.length === 5))
-      assert.equal(counts.leaf, 14)
+      assert.deepEqual(face.extras.targetNames, [
+        'Smile',
+        'Focus',
+        'Speak',
+        'Surprise',
+        'Concern',
+        'BlinkLeft',
+        'BlinkRight',
+      ])
+      assert(face.primitives.every((p) => p.targets?.length === 7))
+      for (const setting of ['neck', 'circlet', 'foot']) assert.equal(counts[setting], 1)
+      assert(json.asset.extras.vialScale > 0)
+      assert.equal(json.materials.find((m) => m.name === 'chiffon').alphaMode, 'BLEND')
+      assert(json.animations.every((a) => a.channels.some((c) => c.target.path === 'weights')))
     }
     assert.equal(json.images.length, 3)
   }

@@ -10,12 +10,38 @@ levels=Pchip([1420,1452.7,1477,1489,1507,1546,1570,1600,1660,1720],
 def jaw(y):
     return (1+.047*bell(y-1493,31)-.087*bell(y-1528,31)+.017*bell(y-1472,17)
             -.061*bell(y-1491,21)-.182*bell(y-1461,16)-.067*bell(y-1572,70))
-def scale_head(p):
+
+# Signed sagittal corrections in model mm. The bridge and the philtrum have
+# different transverse widths. Keep these additive so a cage edit still moves
+# the surface, and carry the attached paint, nostrils and vermilion with it.
+bridge=CubicSpline(
+    [1550,1557,1561,1563,1565,1567,1568.5,1570,1572,1574,1576,1578,1580,1583,1586,1589,1593,1597,1603,1611],
+    [0,0,.75,1.42,1.03,.18,-.67,-1.56,-1.65,-1.40,-1.43,-1.81,-2.28,-2.72,-2.45,-1.77,-1.10,-.64,-.36,0],
+    bc_type='clamped')
+philtrum=CubicSpline(
+    [1514,1519,1524,1530,1534,1537,1539,1541,1543,1544,1545,1547,1549.5,1551.5,1554,1557,1560,1563,1566],
+    [0,-.23,-1.08,-.69,-.40,-.40,-.16,-1.31,-2.63,-2.87,-2.06,.15,1.63,2.68,3.10,2.48,1.99,.59,0],
+    bc_type='clamped')
+
+def side_plane(x,y):
+    nose=bridge(clip(y,1550,1611))*bell(x,6.9)
+    width=11.3-4.2*clip((y-1548)/13,0,1)
+    lip=philtrum(clip(y,1514,1566))*bell(x,width)
+    # Turn the corners into the cheeks instead of wrapping the mouth onto
+    # a flat front plane. This gives the seam length in a true side view.
+    corner=bell(abs(x)-13.4,7.3)*bell(y-1545,8)
+    return nose+lip-4.12*corner
+
+def scale_head(p,cap_shift=0.):
     p[:,0]*=sx
     p[:,1]=levels(p[:,1])
     p[:,2]=sz*p[:,2]+3
     # Continue the temple taper into the hair-covered portion of the vault.
     x,y,z=p.T.copy()
+    p[:,2]+=side_plane(x,y)*clip((z-40)/23,0,1)
+    # Roll the small flat closing ring under the tip of the chin.
+    bottom=np.maximum(y-cfg['chin']-cap_shift,0)
+    p[:,2]+=5.9*np.exp(-bottom/2.15)-.82*(z-63.8)*np.exp(-bottom/.51)
     # Ease the forehead into the parietal fullness, offset towards the occiput.
     weight=clip((y-1601)/43,0,1)
     weight=weight*weight*(3-2*weight)
@@ -70,16 +96,20 @@ def face(g):
         xx=x/jaw(y)
         return f(xx,y)+chisel(xx,y)
     r=abs(x)
-    cheek=mix('ffded7','e9919a',.39*bell(r-49,25)*bell(y-1525,17))
+    cheek=mix('ffded7','e68d97',.46*bell(r-49,25)*bell(y-1525,17))
     cheek=mix(cheek,'bc5767',.58*bell(r-52,28)*bell(y-1545,11))
-    cheek=mix(cheek,'b96b81',.58*bell(r-39,25)*bell(y-1555,7.9))
+    cheek=mix(cheek,'b96b81',.65*bell(r-39,25)*bell(y-1555,8.2))
     cheek=mix(cheek,'a44b5f',.47*bell(r-52,18)*bell(y-1538,4.8))
     cheek=mix(cheek,'ed8994',.12*bell(x,10)*bell(y-1508,5.5))
     cheek=mix(cheek,'fff7e6',1.00*bell(x+3,4.8)*bell(y-1521,11.4))
     cheek=mix(cheek,'bf7586',.38*bell(x,8)*bell(y-1480.3,2.2))
     cheek=mix(cheek,'f17c89',.57*bell(x,16)*bell(y-1488,6))
     cheek=mix(cheek,'d697a0',.51*clip((y-1560)/37,0,1)+.22*clip((r-54)/40,0,1))
-    with g.group('01_Cranium',scale_head):
+    # Follow the closing ring when the artist adjusts Jaw line. Use the
+    # original bind height (design.py, Jaw line at 1) in cage precision.
+    rest_y=float(np.float32(1454-1.3*bell(1454-1455,11)))
+    cap_shift=levels(base[0,0,1])-levels(rest_y)
+    with g.group('01_Cranium',lambda p:scale_head(p,cap_shift)):
         g.add(base,cheek,'Head','skin',cap=True)
     def brush(control,c,s=1,layer=2,mat='ink',count=32):
         x,y,d=curve(control,count).T
@@ -103,7 +133,7 @@ def face(g):
                 g.add(xyz(s*x,y,dome(x,y)+d),c,'Head','ink',wrap=False,flip=s<0)
             u,v=grid(77,19)
             x=17+45*u;y=lower(x)+(upper(x)-lower(x))*v
-            c=mix('f7dee2','593650',.99*v**1.15+.31*bell(u-.92,.17)+.23*bell(u,.14))
+            c=mix('f7dee2','593650',.93*v**1.57+.21*bell(u-.92,.17)+.16*bell(u,.14))
             patch(x,y,c,0)
             u,v=grid(87,43)
             rx,ry=cfg['iris'];xc=cfg['pupil']
@@ -114,15 +144,16 @@ def face(g):
             r=(x-xc)/rx; h=(y-1546.1)/ry
             dist=np.hypot(r,h)
             th=np.arctan2(h,r)
-            c=mix('301c41','ab72c8',clip(.461-h,0,1)**1.18)
-            c=mix(c,'d991c6',.59*bell(dist-.72,.12)*clip(-h*1.8,0,1))
+            c=mix('321738','b863cc',clip(.461-h,0,1)**1.18)
+            c=mix(c,'ffbba7',.78*bell(dist-.69,.089)*clip(-h*1.8,0,1))
             c*=1+.20*(sin(th*37+dist*3)*clip(-h,0,1))[...,None]
             c=mix(c,'52315f',clip((dist-.74)*4,0,1))
             c=mix(c,'231431',clip((dist-.89)*10,0,1))
             c=mix(c,'170c25',clip((.399-np.hypot(r*1.12,h-.18))*19,0,1))
-            c=mix(c,'c5aeef',.42*bell(h-.28,.09)*bell(r*s-.45,.23))
+            c=mix(c,'c5aeef',.56*bell(h-.28,.09)*bell(r*s-.45,.23))
+            c=mix(c,'f6adce',.25*bell(h+.27,.081)*bell(abs(r)-.45,.114))
             patch(x,y,c,.25)
-            for px,py,w,d,cc in [(-1.94,3.4,1.33,1.05,'fffdfb'),(4.4,-3.6,.64,.68,'ffe1f0'),
+            for px,py,w,d,cc in [(-2.23,3.23,1.47,1.13,'fffdfb'),(4.4,-3.6,.72,.72,'ffe1f0'),
                                 (2.4,-4.2,.44,.43,'ffefd9'),(-3.2,-4.75,.43,.28,'fff4ff')]:
                 x=xc+s*px;y=1546+py
                 g.orb([s*x,y,dome(x,y)+.59],[w,d,.34],cc,'Head','light',10,5)
@@ -132,8 +163,8 @@ def face(g):
                 y=edge(x);t=(x-17)/45
                 w=(.23+2.12*sin(t*pi*.77)**1.49) if direction>0 else (.084+.41*t**1.64+.31*bell(x-55,6))
                 p=xyz(s*x,y+direction*w*.52,dome(x,y)+.67)
-                g.ribbon(p,w,'36152e' if direction>0 else '854452','ink',depth=.36,n=10)
-            brush([[39,1554.4,.12],[53,1552.6,1.32],[61,1549.8,2.32],[66,1550,1.32],[74,1553,.01]],'32162b',s,2.11)
+                g.ribbon(p,w,'36162d' if direction>0 else '814353','ink',depth=.36,n=10)
+            brush([[39,1554.4,.12],[53,1552.6,1.32],[61,1549.8,2.32],[66,1550,1.29],[72.6,1552.1,.01]],'32162b',s,2.11)
             brush([[14,1540.9,.015],[17,1542.2,.56],[23,1547.9,.82],[31,1551.8,.3]],'4c2035',s,1.92)
             brush([[45,1539.35,.05],[50,1540.3,.32],[56,1543.6,.68],[61,1547.4,1.11],[68,1550.5,.06]],'6b2d43',s,1.71)
             brush([[16,1549,.05],[29,1557.0,.59],[40,1558.3,.60],[55,1556,.38],[62,1553,.01]],'b57075',s,1)
@@ -169,11 +200,15 @@ def face(g):
         for upper in (True,False):
             h=(1-r**1.37)*(3.28+.83*bell(abs(x)-5,2.8)) if upper else -5.12*(1-r**2)**2
             y=seam+v*h
-            z=front(x,y)+.43+(1.14+1.52*sin(v*pi))*(1-r**1.64)
+            swell=(.93 if upper else .86)*sin(v*pi)
+            z=front(x,y)+.24+(.34*(1-v)+swell)*(1-r**1.64)
             c=mix('b6485b','ec9193',.8*v+.2*r) if upper else mix('d25573','ffa39f',v**.57)
+            c=mix(c,'ffd6cf',(.24 if upper else .74)*v**3)
+            if not upper:
+                c=mix(c,'fff1da',.70*bell(abs(x)-6.9,1.42)*bell(v-.44,.105))
             g.add(xyz(x,y,z),c,'Head','ink',wrap=False,flip=not upper)
-        brush([[-17.9,1489.3,.05],[-13,1489,.65],[-6,1489.51,.45],[0,1488.9,.62],[6,1489.5,.44],[14,1489,.6],[17.8,1489.4,.05]],'75213c',layer=2.15)
-        brush([[-6,1486.1,.01],[-3.1,1485.8,.55],[.6,1485.96,.19],[4.2,1486.2,.05]],'ffe1d4',layer=3.1)
+        brush([[-17.9,1489.3,.05],[-13,1489,.65],[-6,1489.51,.45],[0,1488.9,.62],[6,1489.5,.44],[14,1489,.6],[17.8,1489.4,.05]],'75213c',layer=1.06)
+        brush([[-6,1486.1,.01],[-3.1,1485.8,.43],[.6,1485.96,.19],[4.2,1486.2,.05]],'ffe1d4',layer=1.53)
 
 def drops(g):
     from pendants import garnet

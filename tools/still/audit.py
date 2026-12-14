@@ -42,11 +42,12 @@ def audit():
                 err=np.max(abs(echoed[name]-v))
                 least=max(float(err),least)
                 assert err<.00025,(name,err)
-    from landmarks import compare
+    from landmarks import compare,body_checks,face_checks
     extra=compare(out)
     if not all(h['hook_through_lobe'] for h in extra['hooks']):
         raise ValueError('The hook must pass through its earlobe')
-    flags=[]
+    flags=body_checks(extra['body']['current'])+extra['fit_issues']
+    flags.extend(face_checks(extra['face_profile']))
     for side in ('eye','eye_mirrored'):
         angle=extra[side]['slope_in_degrees']
         if not 19<=angle[1]-angle[0]<=52 or abs(angle[0])>9:flags.append('outer eyelid '+side)

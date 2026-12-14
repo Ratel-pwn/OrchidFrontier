@@ -1,6 +1,6 @@
 {
-  "meshes": 92,
-  "vertices": 825373,
+  "meshes": 116,
+  "vertices": 1291817,
   "packed": [
     "brocade",
     "expressions.png",
@@ -9,7 +9,7 @@
   ],
   "layers": {
     "01_Cranium__skin": {
-      "edited": 14494,
+      "edited": 14492,
       "max_mm": 1.928222417831421
     },
     "02_Eye-1__ink": {

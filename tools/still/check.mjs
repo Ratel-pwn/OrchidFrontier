@@ -26,9 +26,17 @@ try{
  await page.goto(pathToFileURL(filename).href)
  await page.evaluate(()=>window.shown)
  await save('studio')
+ assert.equal(await page.locator('[data-view="body"]').getAttribute('aria-pressed'),'true')
+ await toggle('solo')
+ assert.equal(await page.locator('#ref').isVisible(),false)
+ await save('solo')
+ await page.locator('[data-angle="90"]').click();await save('solo-side')
+ await page.locator('#solo').click()
+ assert.equal(await page.locator('#ref').isVisible(),true)
+ await page.locator('[data-angle="0"]').click()
  await toggle('old');await save('previous')
  await toggle('now')
- for(const v of ['eyes','ear','top','crown','hands','boots','shoes','face']){
+ for(const v of ['eyes','ear','top','stance','elbow','knee','crown','hands','boots','shoes','face']){
    await page.locator('[data-view="'+v+'"]').click()
    await save('test-'+v)
    if(v==='crown'){
@@ -37,6 +45,15 @@ try{
      await page.locator('[data-angle="44"]').click()
      await save('crown-plain')
      await page.locator('#isolate').click()
+   }
+   if(['stance','elbow','knee'].includes(v)){
+     const target=v==='stance'?0:90
+     await page.locator('[data-angle="'+target+'"]').click()
+     await save(v+'-alternate')
+     if(v==='knee'){
+       assert.match(await page.locator('#tag').textContent(),/已隐藏裙片/)
+       await toggle('clay');await save('knee-clay');await page.locator('#clay').click()
+     }
    }
    if(v==='hands'){await page.locator('[data-angle="90"]').click();await save('hands-side')}
    if(v==='shoes'){await page.locator('[data-angle="0"]').click();await save('shoes-front')}
@@ -61,6 +78,11 @@ try{
  await page.locator('#clay').click()
  await page.setViewportSize({width:390,height:844})
  await save('mobile')
+ await toggle('solo');await save('mobile-solo');await page.locator('#solo').click()
+ for(const v of ['stance','elbow','knee']){
+   await page.locator('[data-view="'+v+'"]').click()
+   await save('mobile-'+v)
+ }
  await page.locator('[data-view="ear"]').click()
  await save('mobile-ear')
  await page.locator('[data-view="crown"]').click();await save('mobile-crown')

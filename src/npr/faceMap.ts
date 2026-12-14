@@ -5,20 +5,20 @@ import * as T from 'three'
 // The cheek catches light longer than the eye socket and under-lip hollow.
 const contours = [
   // y    x24  x55  x84  x116
-  [1440, 5, 2, -4, -13],
-  [1457, 18, 10, 2, -9],
-  [1466, 29, 19, 4, -18],
-  [1481, 48, 28, 1, -25],
-  [1490, 58, 36, 5, -27],
-  [1503, 67, 43, 11, -26],
-  [1513, 72, 46, 7, -16],
-  [1524, 75, 48, 6, -23],
-  [1531, 76, 42, 4, -31],
-  [1542, 73, 28, 2, -28],
-  [1555, 70, 24, 0, -22],
-  [1568, 67, 31, 1, -33],
-  [1583, 61, 28, -2, -41],
-  [1620, 56, 24, -6, -49],
+  [1504, 5, 1, -3, -9],
+  [1516, 16, 8, 2, -7],
+  [1526, 24, 14, 3, -13],
+  [1538, 39, 21, 1, -20],
+  [1545, 44, 27, 4, -23],
+  [1556, 49, 33, 8, -19],
+  [1568, 54, 36, 6, -14],
+  [1577, 56, 36, 5, -18],
+  [1584, 57, 30, 3, -24],
+  [1594, 55, 20, 1, -22],
+  [1602, 53, 19, 0, -17],
+  [1611, 51, 23, 1, -25],
+  [1624, 48, 21, -2, -31],
+  [1665, 41, 18, -5, -37],
 ]
 
 let face: T.DataTexture | undefined
@@ -28,10 +28,10 @@ let face: T.DataTexture | undefined
 export function faceMap() {
   if (face) return face
   const width = 224,
-    height = 176
+    height = 160
   const pixels = new Uint8Array(width * height * 4)
   for (let row = 0; row < height; ++row) {
-    const y = row + 1440.5
+    const y = row + 1504.5
     for (let col = 0; col < width; ++col) {
       const x = col + 0.5 - width / 2
       for (let channel = 1; channel <= 4; ++channel) {
@@ -67,7 +67,7 @@ export function fringeMap(model: T.Object3D) {
   canvas.width = 448
   canvas.height = 320
   const c = canvas.getContext('2d')!
-  c.setTransform(2, 0, 0, 2, 224, -2980)
+  c.setTransform(2, 0, 0, 2, 224, -3080)
   c.fillStyle = '#fff'
   model.traverse((mesh) => {
     if (!(mesh instanceof T.Mesh) || mesh.material.name !== 'locks') return
@@ -79,7 +79,7 @@ export function fringeMap(model: T.Object3D) {
       const a = indices.getX(i)
       const x = p.getX(a) * 1000,
         y = p.getY(a) * 1000
-      if (y < 1488 || y > 1660 || p.getZ(a) * 1000 < 94 - x * x * 0.0058) continue
+      if (y < 1540 || y > 1700 || p.getZ(a) * 1000 < 84 - x * x * 0.0095) continue
       const b = indices.getX(i + 1),
         d = indices.getX(i + 2)
       const xb = p.getX(b) * 1000,

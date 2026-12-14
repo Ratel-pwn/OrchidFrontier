@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PLATES = "front likeness lineup jaw eyes costume garnet shoes boots crown hands waist".split()
+PLATES = "front likeness lineup jaw eyes costume garnet shoes boots crown hands waist elbow knee stance planes waves plait fingers drape train collection".split()
 REPORTS = ("comparison.json", "master.json", "jaw.json", "viewer.json")
 OUTPUTS = {
     "Moling-Sculpt.glb": "study.glb",
@@ -12,10 +12,12 @@ OUTPUTS = {
     "Moling-Sculpt.html": "Moling-Sculpt.html",
 }
 RECEIPT = "Moling-Sculpt-review.json"
-VIEWS = set("eyes ear top crown hands boots shoes face".split())
+VIEWS = set("eyes ear top crown hands boots shoes face stance elbow knee".split())
 REQUIRED_SHOTS = {"test-" + k for k in VIEWS} | {
-    "studio", "previous", "ear-side", "crown-plain", "hands-side", "shoes-front",
+    "studio", "solo", "solo-side", "mobile-solo", "previous", "ear-side", "crown-plain", "hands-side", "shoes-front",
     "tracing", "isolated", "oblique", "profile", "rear", "pendant", "clay-view",
+    "stance-alternate", "elbow-alternate", "knee-alternate", "knee-clay",
+    "mobile-stance", "mobile-elbow", "mobile-knee",
     "mobile", "mobile-ear", "mobile-crown", "mobile-boots", "mobile-trace"
 }
 

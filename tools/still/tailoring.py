@@ -1,7 +1,6 @@
 """Studio costume in the neutral stance. Raised piping follows each fabric patch."""
 from form import *
-from jeweler import setting,flask
-from glove import sculpt
+from hands import glove
 cloth=SPEC['dress']
 pearl='f3d9de'
 line='e3b6cc'
@@ -42,14 +41,14 @@ def botanic(g,place,centre,r,n=5,tint=pearl):
         leng=r*(1+.26*sin(a*2+1))
         for side in (-1,1):
             q=centre+np.outer(t*leng,d)+np.outer((.18*side*sin(t*pi)+.17*t*t)*leng,h)
-            g.ribbon(place(*q.T,4),.044+.064*r*sin(pi*t)**.5,tint,'metal',n=6)
+            g.ribbon(place(*q.T,4),.044+.075*r*sin(pi*t)**.5,tint,'metal',n=6)
         q=centre+np.outer(t*leng*.83,d)+np.outer(t*t*leng*.1,h)
-        g.ribbon(place(*q.T,3),.044+.082*r*sin(pi*t)**1.3,'b089b0','metal',n=6)
+        g.ribbon(place(*q.T,3),.044+.096*r*sin(pi*t)**1.3,'b089b0','metal',n=6)
     g.orb(place(x,y,5),r*.153,'fff4db','Head','metal',10,5)
 def jacquard(g,at,start=0):
     def place(x,y,d=0):
         return at(start+np.arcsin(clip(x/width(y),-.94,.94)),y,d)
-    width=Pchip([1170,1215,1268,1306,1345,1370,1406],[90,81,94,107,119,126,143])
+    width=Pchip([1170,1215,1268,1306,1345,1370,1406],[80,76,83,92,105,116,138])
     def stalk(rows,r=.99,c='ecd4db'):
         q=curve(rows,64)
         g.ribbon(place(*q.T,2),r*(.12+.92*sin(np.linspace(0,pi,64))**.47),c,'metal',n=6)
@@ -67,7 +66,7 @@ def jacquard(g,at,start=0):
         t=np.linspace(0,1,22)
         for sign in (1,-1):
             p=a+np.outer(t,d)+np.outer(.15*sign*sin(pi*t),[-d[1],d[0]])
-            g.ribbon(place(*p.T,3.2),.08+1.1*sin(pi*t)**.64,'edd8d7' if sign>0 else 'bb99c2','metal',n=5)
+            g.ribbon(place(*p.T,3.2),.08+1.3*sin(pi*t)**.64,'edd8d7' if sign>0 else 'bb99c2','metal',n=5)
     for side in (-1,1):
         for k in range(3):
             j=side*(14+k*12)
@@ -78,8 +77,8 @@ def jacquard(g,at,start=0):
     for s in (-1,1):
         t=np.linspace(0,1,81)
         a=Pchip([0,.27,.66,1],[.56,.61,.667,.48])(t)
-        for o,w,c in [(0,2.7,'251c38'),(.011,1.39,pearl),(.088,.59,line)]:
-            rail(g,at(start+(a+o)*s,1182+225*t,2.3+o*52),w,c)
+        for o,w,c in [(0,2.7,'251c38'),(.011,1.32,pearl),(.066,.58,line)]:
+            rail(g,at(start+(a+o)*s,1197+210*t,2.3+o*52),w,c)
         for k in range(14):
             x=s*(4+3.87*k)
             g.orb(place(x,1396-12*sin(k*.26),4),1.8 if k%3==0 else 1.14,pearl,'Head','metal',7,4)
@@ -88,21 +87,44 @@ def torso(g):
     with g.group('12_Neck'):
         g.loft([[1427,46,52,0,0],[1463,34,36,0,0],[1510,32.5,36,-3,0],[1541,39,42,2,0],[1571,46,49,-2,0]],
                lambda p,a,y:mix('ffddce','ae5e62',.57*clip((y-1475)/32,0,1)*clip(cos(a)*1.6,0,1)),'Head','skin',48)
-    shape=A([[1085,104,84,-7],[1130,93,77,-5],[1187,86,70,-5],
-          [1224,82,73,-3],[1268,94,82,3],[1306,107,94,11],[1345,119,104,19],
-          [1370,126,100,18],[1406,141,87,6],[1436,146,68,-5],[1450,115,57,-4],[1472,43,41,-4]])
+    # Waist, lower ribs, bust, sternum and trapezius. Front and back depths
+    # are independent so the neck can sit behind the rib cage in profile.
+    shape=A([[1085,100,-85,91],[1138,87,-73,90],[1188,79,-65,93],
+             [1213,78,-66,96],[1255,84,-74,100],[1291,91,-83,103],
+             [1317,95,-91,110],[1342,105,-95,117],[1363,112,-97,113],
+             [1387,125,-96,89],[1408,139,-87,68],[1436,137,-71,47],
+             [1452,100,-54,40],[1472,37,-40,35]])
     fit=Pchip(shape[:,0],shape[:,1:])
     def at(a,y,d=0):
-        r,h,z=np.moveaxis(fit(clip(y,1085,1472)),-1,0)
-        dart=3.2*bell(y-1210,75)*sin(8*a+.03*y)
+        r,back,front=np.moveaxis(fit(clip(y,1085,1472)),-1,0)
+        dart=1.45*bell(y-1210,65)*sin(9*a+.038*y)
+        pleat=bell(y-1242,43)*bell(abs(sin(a))-.87,.26)
+        bias=(y-1218)*.26+5.2*cos(a)+.7*sin(3*a)
+        dart+=pleat*(1.68*sin(bias)+.66*sin(bias*2+.6))
+        dart+=1.12*bell(y-1300-11*cos(5*a),7)*bell(abs(sin(a))-.74,.18)
+        dart-=1.26*bell(y-1294-10*cos(5*a),5)*bell(abs(sin(a))-.74,.18)
+        dart+=.59*sin(13*a+1.54*sin(y*.05))*bell(y-1364,47)
         x=(r+d+dart)*sin(a)
-        return xyz(x,y,z+(h+d+dart)*cos(a)-6.7*bell(x,21)*bell(y-1358,32)*clip(cos(a),0,1))
+        v=cos(a)
+        z=.5*(front+back)+(.5*(front-back)+d+dart)*v
+        # Shape both princess panels and the centre seam as continuous cloth.
+        z+=clip(v,0,1)*(bell(y-1345,38)*(18*bell(abs(x)-49,32)-5.25*bell(x,16))
+                         -2.1*bell(y-1291+abs(x)*.14,9)*bell(abs(x)-47,36))
+        z+=clip(-v,0,1)*(4*bell(x,17)-3.6*bell(abs(x)-54,29))*bell(y-1373,53)
+        return xyz(x,y,z)
     with g.group('13_Jacket'):
-        u,t=grid(141,82);a=tau*u;y=1085+387*t
+        u,t=grid(167,132);a=tau*u;y=1085+387*t
         p=at(a,y)
         p[:,:,1]-=17*clip((y-1435)/37,0,1)**1.7*bell(p[:,:,0],63)
+        p[:,:,1]-=16.2*clip((y-1400)/45,0,1)**2*bell(abs(p[:,:,0])-118,58)
         c=mix('2b2046','644589',.35+.34*bell(sin(a),.51)+.13*sin(14*a+.006*y)+.05*cos(29*a+.03*y))
-        c=mix(c,'190f29',.48*bell(abs(sin(a))-.63,.115))
+        c=mix(c,'190f29',.61*bell(abs(sin(a))-.63,.104))
+        c=mix(c,'20152f',.48*bell(y-1220,20)+.31*bell(y-1293,15)*clip(cos(a),0,1))
+        c=mix(c,'80629c',.29*bell(y-1344,23)*bell(abs(sin(a))-.41,.23)*clip(cos(a),0,1))
+        c=mix(c,'1b0e2f',.31*bell(y-1292-8*cos(5*a),4.9)*bell(abs(sin(a))-.7,.27)
+              +.26*bell(y-1248-13*sin(4*a),5.9)*bell(abs(sin(a))-.87,.26)
+              +.26*bell(y-1218+12*cos(3*a),6.4))
+        c=mix(c,'8a6da7',.15*bell(y-1305-7*cos(5*a),6)*bell(abs(sin(a))-.74,.19))
         g.add(p,c,'Head','satin',wrap=False)
     with g.group('14_Jacket_inlay'):
         jacquard(g,at)
@@ -113,8 +135,8 @@ def torso(g):
             gap=exp(-(abs(a)/.31)**.9)
             y=1439+(58-34*gap-4*cos(a))*t
             f=clip((1479-y)/40,0,1)
-            z=43+13*f*f+clip(cos(a),0,1)**4*(22*f+28*f**3)
-            return xyz((36+21*f*f+.65*cos(6*a))*sin(a),y,z*cos(a)-2)
+            z=40+12*f*f+2.8*clip(cos(a),0,1)**4*f
+            return xyz((37+17*f*f+.65*cos(6*a))*sin(a),y,z*cos(a)-3)
         p=neck(a,t)
         g.add(p,mix('261739','503977',.35+.17*cos(5*a)+t*.17),'Head','satin',wrap=False)
         for k,w,c in [(-1,1.58,pearl),(-3,.78,line)]:
@@ -128,104 +150,122 @@ def torso(g):
     with g.group('16_Capelet'):
         # High fastening at the sternum, falling catenary over both shoulders.
         u,t=grid(225,52);a=(u-.5)*tau
-        drop=Pchip([0,.092,.34,.49,.65,.81,.92,1],[1439,1426,1405,1391,1379,1376,1383,1358])
+        drop=Pchip([0,.092,.34,.49,.65,.81,.92,1],[1439,1426,1404,1392,1380,1378,1383,1350])
         def cape(a,t,d=0):
             o=abs(sin(a))
             front=clip(cos(a)*5,0,1)
             hem=drop(clip(o,0,1))
-            h=1460-8*bell(o,.45)*front
-            y=h*(1-t)+hem*t+10*sin(t*pi)*o
-            r=40+(154+4*cos(6*a))*t+27*sin(pi*t)
-            z=48+50*t+12*sin(pi*t)+20*o**2*t+front*(19+2*t)
-            return xyz((r+d)*sin(a),y+d*.42,(z+d)*cos(a)-4)
+            h=1461-5*bell(o,.45)*front
+            y=h+(hem-h)*t**(1+.47*o)+2.7*sin(t*pi)*o
+            y+=3.36*sin(pi*t)*bell(o-.64,.187)-1.35*t**2*sin(12*a+.4)
+            r=38+(151+2*cos(6*a))*t+32*sin(pi*t)
+            grain=(.41*cos(9*a+3*t)+.63*cos(14*a-1.6*t))*(.7+2.9*t*t)*o
+            r+=grain
+            # Roll the cape around the actual shoulder volume. The fastening
+            # lies on the sternum, not at the forward extent of the bodice.
+            z=46+17*t+(80*o**1.12+9*bell(o-.68,.25))*t+22*sin(pi*t)*o+grain
+            z+=12*t*(1-front)
+            return xyz((r+d)*sin(a),y+d*.42,(z+d)*cos(a)-5-17*o*t)
         p=cape(a,t)
         c=mix('2e204c','604980',.26+.12*cos(8*a)+.21*t+.16*cos(t*6+11*a))
+        c=mix(c,'846197',.35*bell(abs(sin(a))-.99,.10)*bell(t-.61,.24))
+        c=mix(c,'1e152c',.49*bell(t-.964,.034)+.36*bell(t,.19)+.26*bell(cos(14*a-1.6*t)+1,.3)*t**1.6)
+        c=mix(c,'a081ae',.19*bell(t-.65,.16)*bell(abs(sin(a))-.88,.18))
         g.add(p,c,'Head','satin',wrap=False,flip=True)
-        for f,w,col in [(1,2.1,pearl),(.96,.93,line)]:
+        # A folded facing gives the cape a rim when viewed from underneath.
+        g.add(np.stack([p[-1],cape(a[0],.988,-2.8)]),'291939','Head','satin',wrap=False,flip=True)
+        for f,w,col in [(1,1.89,pearl),(.957,.77,line)]:
             rail(g,cape(a[0],f,1.2),w,col,(0,1,0))
         for s in (-1,1):
-            for k in range(4):
-                v=np.linspace(0,1,32)
-                arc=.63+.119*k+.118*v
-                rail(g,cape(s*arc,.99-.095*sin(pi*v),2.3),.87,'d8b5cc')
-                mid=cape(s*(.69+.119*k),.89,2.4)
-                g.orb(mid,1.74,pearl,'Head','metal',7,4)
-                leaf(g,mid,mid+[6*s,5,1],mid+[5*s,11,-1],1.83)
-            for k in [.369,1.113]:
+            # The small branches are embroidered on the cape. Curve their tips
+            # back onto the surface so the design reads at grazing angles.
+            from embroidery import stitch
+            for k in range(3):
+                v=np.linspace(0,1,33)
+                a0=.607+.155*k
+                arc=a0+.151*v
+                rail(g,cape(s*arc,.98-.048*sin(pi*v),1.9),.68,'c399af')
+                mid=cape(s*(a0+.075),.907,2.1)
+                g.orb(mid,1.59,pearl,'Head','metal',8,4)
+                for side in (-1,1):
+                    stitch(g,cape(s*(a0+.075+.039*v*side),.909-.12*v+.067*v*v,1.85),1.47,'edd5df')
+                stitch(g,cape(s*(a0+.075+.018*sin(v*pi)),.906-.119*v,1.7),1.49,'f8dfde')
+            for k in [.369,1.113,pi*.5]:
                 q=cape(s*k,1,4)
-                stone(g,q,5.7,6.51,k*s)
+                if k>1.5:q=cape(s*k,.90,5)
+                stone(g,q,7.8 if k>1.5 else 5.7,10.1 if k>1.5 else 6.51,k*s)
                 for j in [-1,1]:
                     tip=A([j*cos(k),.67,-j*s*sin(k)])
                     leaf(g,q,q+14*tip+[0,4,0],q+21*tip,3.32,line)
                     rail(g,curve([q,q+11*tip-[0,6,0],q+19*tip]),.82,pearl)
-        pin=A([0.,1437.,117.])
+        pin=A([0.,1437.,65.])
         stone(g,pin,10.2,13)
         for s in (-1,1):
-            def path(x,y,d=0):return xyz(x*s,y,117-abs(x)*.21+d)
-            rail(g,curve([[0,1450,79],[4*s,1448,99],[9*s,1447,117],[24*s,1438,116],[16*s,1431,117],[11*s,1435,117]]),1.31,line)
-            botanic(g,path,A([14,1439]),6.1)
-        for s in (-1,1):
-            rail(g,curve([(s*1.8,1459,59),(s*2,1452,76),(s*2,1448,95),(s*2,1444,103),(s*3,1443,113),(s*9,1444,118)]),1.32,'d4b5c9')
+            def path(x,y,d=0):return xyz(x*s,y,63-abs(x)*.12+d)
+            botanic(g,path,A([14,1438]),6.1)
+            rail(g,curve([[0,1453,46],[4*s,1449,50],[12*s,1445,55],[22*s,1438,56],
+                          [17*s,1432,58],[12*s,1434,58]]),1.17,line)
+            rail(g,curve([(s*1.8,1459,42),(s*2,1452,47),(s*2,1447,54),(s*6,1441,59)]),1.32,'d4b5c9')
     for s in (-1,1):
         with g.group('17_Sleeves'+str(s)):
             u,t=grid(92,34)
             a=u*tau
-            width=(1-.27*t-.54*t**8)*(1+.13*cos(8*a)*(1-t)**1.54)
-            x=s*(151-19*t+61*sin(a)*width)
-            z=71*width*cos(a)
-            y=1296+129*t+(4*cos(8*a)-4*sin(a)+10*bell(sin(a),.23))*(1-t)**3
+            sweep=8*a+.63*sin(3*a+1.23*t)+.58*t
+            fold=cos(sweep)-.23*cos(sweep*2)+.13*cos(13*a-1.4*t)
+            width=(1-.4*t-.47*t**6)*(1+.097*fold*(1-t)**1.32+.014*sin(18*a+3*t)*(1-t))
+            x=s*(140-18*t+58*sin(a)*width)
+            z=-22+68*width*cos(a)
+            y=1290+122*t+(4.08*cos(sweep)+4.7*sin(a)+7.2*bell(sin(a),.23)+2.2*cos(3*a))*(1-t)**3
             p=xyz(x,y,z)
-            c=mix('332057','77538f',.39+.19*cos(7*a+.8)+.14*t)
+            c=mix('291a43','8661a6',clip(.38+.26*fold+.11*sin(3*a+2*t)+.08*t,0,1))
+            c=mix(c,'1d122d',.59*bell(t-.72+.075*cos(5*a),.155)+.45*bell(t-.067,.055))
+            c=mix(c,'b289bf',.16*bell(t-.24,.144)*bell(cos(sweep)-.78,.32))
             g.add(p,c,'Head','brocade',wrap=False,flip=s<0,uv=xyz(.5+.48*sin(a),1-t))
-            rail(g,p[0],1.92,pearl,(0,1,0))
-            rail(g,p[2],.77,line,(0,1,0))
+            # A darker return under the open edge keeps the far rim in shade.
+            turned=p[0].copy()
+            turned[:,0]=turned[:,0]*.76+s*140*.24
+            turned[:,2]=turned[:,2]*.76-22*.24
+            turned[:,1]+=4.6
+            g.add(np.stack([turned,p[0]]),'241632','Head','satin',wrap=False,flip=s<0)
+            rail(g,p[0],1.57,pearl,(0,1,0))
+            rail(g,p[1],.61,line,(0,1,0))
             for k in range(7):
                 v=p[0,round(k*91/7)]
-                g.orb(v-[0,1,0],[2.6,4.1,2.6],pearl,'Head','metal',7,4)
-            q=p[1,1]+[0,2,3]
-            stone(g,q,6,8)
-            for side in (-1,1):
-                tip=q+[side*27,6,-5]
-                rail(g,curve([q+[side*5,1,1],q+[side*15,11,0],tip,tip+[side*4,-2,-.7]]),1.34,line)
-                leaf(g,q+[side*6,0,1],q+[side*9,16,0],q+[side*20,17,0],3,pearl)
-                leaf(g,q+[side*5,2,2],q+[side*5,11,1],q+[side*8,23,1],2.1,line)
-                g.orb(tip,2.92,'9ba7e3','Head','gem')
+                g.orb(v-[0,1,0],[1.85,2.87,1.85],pearl,'Head','metal',7,4)
+            # Both flowers and their return strokes follow the pleated cuff.
+            from scipy.ndimage import map_coordinates
+            for index,angle in [(0,0),(23,s*pi/2),(46,pi)]:
+                def decoration(x,h,d=1.6):
+                    ia,ih=np.broadcast_arrays(index+x,h)
+                    path=np.stack([map_coordinates(v,[ih.ravel(),(ia%91).ravel()],order=1) for v in p.transpose(2,0,1)],axis=-1)
+                    path=path.reshape(ia.shape+(3,))
+                    return path+d*xyz(s*sin(ia*tau/91),.34,cos(ia*tau/91))
+                stone(g,decoration(0,3,1.92),4.85,6.93,angle)
+                v=np.linspace(0,1,36)
+                for sign in (-1,1):
+                    rail(g,decoration(sign*(1.2+6.1*v),2.65+1.8*sin(pi*v)),.71,'dfb2c4')
+                    stitch(g,decoration(sign*(1.28+4.4*v),3+3.2*v+1.34*sin(pi*v)),2.15,'ecc9d1')
+                    stitch(g,decoration(sign*(.41+1.08*sin(pi*v)),4.6+3.5*v),1.3,'f4d6cb')
+                    for i in range(3):
+                        g.orb(decoration(sign*(4.9+i*.92),4.9+1.1*cos(i)),1.53-.27*i,'efc9b9','Head','metal',7,5)
 
 def arms(g,s):
-    def cuff(p):
-        y=p[:,1]
-        x0=215+(1168-y)*.477
-        p[:,1]-=.421*(s*p[:,0]-x0)*bell(y-1155,59)
-        return p
-    with g.group('18_Arm'+str(s),cuff):
-        g.loft([[1121,22,22,1,s*235],[1168,32,30,-2,s*216],[1205,34,35,-3,s*204],
-           [1261,36,37,-1,s*175],[1291,35,36,0,s*158],[1320,29,30,0,s*146],[1350,23,25,-2,s*140]],g.skin,'Head','skin',30)
-        form=[[986,19,22,14,s*299],[1013,21,25,11,s*288],[1032,22,26,10,s*281],
-          [1081,31,31,6,s*256],[1123,35,36,2,s*235],[1141,37,37,1,s*226],[1168,36,36,0,s*215]]
-        g.loft(form,g.glove,'Head','satin',28)
-        for j in [1,5,6]:
-            y,r,d,z,x=form[j]
-            g.loft([[y-2,r+1,d+1,z,x+s],[y+1,r+3,d+2,z,x],[y+4,r+1,d+1,z,x-s]],pearl,'Head','metal',24,d=1)
-        c=curve([[s*213,1163,41],[s*232,1153,36],[s*253,1139,27]])
-        rail(g,c,1.08,line)
-        def pos(x,y,d=0):
-            return xyz(s*(x+223),y,39+d-.018*(x+(y-1154)*.38)**2)
-        botanic(g,pos,A([0,1154]),12)
-        for side in (-1,1):
-            t=np.linspace(0,1,31)
-            rail(g,pos(side*(8+19*t),1154+5*sin(t*8),2),1.05,pearl)
-            leaf(g,pos(side*6,1153),pos(side*16,1151),pos(side*24,1146),2.1,line)
+    from anatomy import make_arm,make_gauntlet,arm_point
+    with g.group('18_Arm'+str(s)):
+        make_arm(g,s)
+        make_gauntlet(g,s)
         # A short damask cuff follows the wrist axis. The pointed corners sit on
         # the outside of the glove rather than against the inner wrist.
         u,v=grid(94,18)
         def wrist(a,b,d=0):
-            h=994+23*b+(8*bell(cos(a),.29)+2*cos(6*a))*b*b
-            r=24.3+1.8*(1-b)**2+1.1*b+d
-            return xyz(s*(296-.41*(h-995)+r*sin(a)),h-.35*r*sin(a),12+(r+2)*cos(a))
+            h=991+19*b+(5.5*bell(cos(a),.29)+1.42*cos(6*a))*b*b+8*sin(a)
+            return arm_point(s,a,h,3.85+1.45*(1-b)**2+.47*b+d)
         a=tau*u
         g.add(wrist(a,v),mix('321f4e','805777',.39+.15*sin(a*8)+.24*v),'Head','satin',wrap=False,flip=s<0)
         for h in [0,1]:
-            rail(g,wrist(a[0],h,.67),1.46,pearl,(0,1,0))
+            rail(g,wrist(a[0],h,.67),1.26,pearl,(0,1,0))
+            g.add(np.stack([wrist(a[0],h),wrist(a[0],h,-5.35)]),
+                  '432348','Head','satin',wrap=False,flip=(h==0)==(s>0))
         for k in range(10):
             a=tau*k/10
             t=np.linspace(0,1,22)
@@ -235,50 +275,14 @@ def arms(g,s):
             p=wrist(a,.62,2.1)
             g.orb(p,[4.2,6,4.2],'e9c0b4','Head','metal',9,6)
             g.orb(p+[s*2.65*sin(a),.45,2.65*cos(a)],[2.4,3.74,2.4],'825995','Head','gem',8,6)
-    def hand(q):
-        x,y,z=q.T.copy()
-        # Neutral rotation exposes the thumb and the curved line of the knuckles.
-        t=clip((850-y)/135,0,1)
-        # Taper the distal phalanges around their own axes and relax the pinky.
-        finger=np.argmin(abs(z[:,None]-A([3,21,42,63])),axis=1)
-        reach=A([50,60,65,59])[finger]
-        phase=clip((782-y)/reach,0,1)
-        light=clip((767-y)/16,0,1)
-        taper=light*(.063+.18*phase**2-.05*bell(phase-.74,.08))
-        zc=A([8,24,41,58])[finger]+A([-7,-3,2,6])[finger]*phase
-        xc=273-A([.86,.75,.64,.57])[finger]*np.interp(phase,[0,.48,.79,.967],[0,3,12,23])
-        x+=(xc-x)*taper
-        z+=(zc-z)*taper
-        a=-.10-.19*t
-        xx=(x-267)*cos(a)+(z-28)*sin(a)
-        zz=-(x-267)*sin(a)+(z-28)*cos(a)
-        h=Pchip([695,719,752,787,819,850,874],[377,366,348,332,309,291,286])
-        tip=clip((781-y)/58,0,1)
-        q[:,0]=s*(h(y)+xx*(.89-.038*t)-.19*tip*(z-34)+10.7*light*bell(z-3,10)+1.8*tip-3*light*bell(z-40,9))
-        q[:,1]=1006+1.068*(y-850)+.16*xx+.95*tip*bell(z-36,13)
-        q[:,2]=11+zz*(.86+.087*t)+6*tip-4.5*tip*bell(z-5,12)
-        return q
-    with g.group('19_Glove'+str(s),hand):
-        p,f,n=sculpt(False,True)
-        x,y,z=p.T
-        c=mix('2b1a39','6e527c',.28+.24*clip(n[:,0],0,1)+.21*bell(y-780,12))
-        for h,z0 in [(780,8),(779,24),(778,41),(782,58)]:
-            c=mix(c,'ecb6bd',.62*bell(y-h,2.75)*bell(z-z0,1.65)*clip(n[:,0],0,1))
-        c=mix(c,'301834',.32*bell(y-754,2.4)*clip(-n[:,0],0,1))
-        c=mix(c,'261930',.32*clip((758-y)/14,0,1)+.18*bell(y-748,1.9))
-        g.surfaces['satin'].append((p,n,c,None,None,f if s>0 else f[:,::-1],None))
+        g.orb(wrist(pi/2,-.14,1.23),[2.12,3.4,2.12],'f6d1a4','Head','metal',11,6)
+    with g.group('19_Glove'+str(s)):
+        glove(g,s)
+
 def legs(g,s):
-    cfg=cloth
-    height=cfg['boot']
+    from anatomy import make_leg
     with g.group('20_Leg'+str(s)):
-        g.loft([[366,34,33,-2,s*42],[487,37,37,0,s*46],[562,41,43,11,s*48],[626,45,49,14,s*49],
-            [684,47,50,6,s*51],[727,50,53,2,s*51],[803,54,60,0,s*55],[909,62,73,-9,s*62],
-            [965,57,70,-8,s*59],[994,49,66,-8,s*52],[1025,32,62,-7,s*43]],g.skin,'Head','skin',34)
-        for y in (834,868):
-            g.loft([[y-3,59,68,-2,s*57],[y+3,59,68,-2,s*57]],ink,'Head','satin',24,1)
-        g.wire([[s*57,828,66],[s*57,858,68],[s*57,914,67],[s*57,951,69]],1.5,pearl,'Head')
-        for y in (834,868):
-            setting(g,[s*57,y,67],'Head',.42,0,0,1,False,False)
+        make_leg(g,s)
     from boots import build_boot
     build_boot(g,s)
 def tailor(g):

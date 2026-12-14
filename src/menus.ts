@@ -71,8 +71,8 @@ export class Menus {
       if (id === 'reference') return '<img class="original" src="./art/cover.png" alt="默翎与学院外镇">'
       if (id === 'guide') {
         const keys = [
-          ['W A S D', '移动'],
-          ['鼠标', '转动视角'],
+          ['W A S D', '按视角方向移动'],
+          ['鼠标', '转动视角，站定时环视角色'],
           ['左键 / 右键', '射击 / 瞄准'],
           ['R', '换弹'],
           ['Shift', '轻按闪避，按住奔跑'],

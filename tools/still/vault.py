@@ -18,21 +18,51 @@ def dress_hair(p,name):
     residual=.5*((r-1)+sqrt((r-1)**2+soft**2))
     fall=smooth((y-1521)/86)
     a=fall*residual/np.maximum(.001,r)*.91
-    if name.startswith('07_'):a*=1-.82*smooth((z-60)/28)*smooth((1696-y)/34)
+    # The same guide carries the outer sweep and its underlocks. Releasing
+    # the temple from the vault in a short band made a shelf above the braid.
+    if name in ('06_Parting','07_Curtains'):
+        a*=1-.70*smooth((z-26)/56)*smooth((1725-y)/85)
     p[:,0]-=a*x
     p[:,0]*=1+.057*bell(y-1592,32)
     p[:,2]-=a*(z+3)
     p[:,1]-=a*np.maximum(0,y-yc)
+    if name in ('06_Parting','07_Curtains','08_Braid1','08_Braid-1'):
+        lay_fringe(p)
     if name.startswith('06_Crown'):
-        mask=smooth((y-1617)/36)*(1-smooth((z-33)/34))
+        mask=smooth((y-1606)/31)*(1-smooth((z-33)/34))
         p[:,0]*=1-.095*mask
         p[:,1]-=6.2*smooth((y-1668)/26)
         p[:,2]*=1-.063*mask
+        # Seat the cap below the plait and behind the first row of waves.
+        lower=smooth((1608-y)/22)*smooth((-z+4)/35)
+        p[:,2]+=12*lower
+        p[:,0]*=1-.13*lower
     if name.startswith('10_') or name.startswith('11_'):
         p[:,2]+=6*smooth((-z-70)/29)*smooth((y-1570)/54)
+    if name.startswith('11_Waves'):
+        # The ends resting on the collar follow the raised shoulder line.
+        p[:,2]-=38*bell(y-1417,53)*smooth((z-51)/53)
     if name.startswith('06_Nape'):
         p[:,1]-=4*smooth((y-1666)/37)
         p[:,0]*=1-.07*smooth((y-1607)/39)
+        tuck=smooth((1613-y)/18)
+        p[:,0]*=1-.16*tuck
+        p[:,2]+=20*tuck
+
+def lay_fringe(p):
+    # Shift the weight of the wave down from the temple to the eye line,
+    # then turn the tapered ends back towards the face.
+    x,y,z=p.T.copy()
+    fall=smooth((z-33)/49)*smooth((y-1563)/24)
+    shoulder=bell(y-1655,39)
+    tip=bell(y-1603,24)
+    temple=smooth((abs(x)-26)/38)*bell(y-1614,39)*smooth((z-23)/35)
+    p[:,2]+=fall*(8.7*tip-shoulder*(5.6+3.8*bell(abs(x)-48,21)))-6.3*temple
+    p[:,1]+=10*temple-fall*(4.5*bell(y-1610,33)+1.5*bell(y-1664,36))
+    p[:,2]-=fall*10.1*smooth((1617-y)/34)*bell(x,24)
+    # Separate the planes through the final turn: the wisps fan out
+    # before the long internal edge returns to the root of the nose.
+    p[:,2]+=fall*bell(y-1608,21)*(z-102)*.30
 
 def parting(g):
     # Lay panels from a slightly off-centre S-shaped part to the braid.
@@ -57,6 +87,9 @@ def parting(g):
                 y=1606+cos(a)*cos(b)*104.2+1.6*sin(pi*t)+r-4*smooth((t-.78)/.22)-10*smooth((z0-32)/23)
                 x+=side*sin(a)*(r-8*smooth((t-.80)/.20)-3.7*smooth((z0-32)/23))
                 p=xyz(x,y,z)
+                gather=smooth((1614-y)/21)*smooth((22-z)/39)
+                p[:,:,0]*=1-.106*gather
+                p[:,:,2]+=9.6*gather
                 uv=xyz(.5+.49*across,t)
                 c=paint(g,p,across,t,1.02+.06*sin(j+side),j*.6)
                 c=mix(c,'503559',.23*bell(t,.064)+.19*abs(across)**8)
@@ -67,14 +100,14 @@ def parting(g):
                     g.ribbon(path,.018+.29*sin(np.linspace(0,pi,len(path))),'eed0ef','hair',n=5)
         # Flyaways lift from the front of the part and fall back into the swept fringe.
         for side in (-1,1):
-            lock(g,[(1,1701,40,.34,.1,6),(8,1707,53,5.5,2.,10),
-                  (18,1695,73,6,1.7,9),(27,1671,90,6.9,1.7,10),
-                  (30,1652,97,4.2,1.35,14),(40,1633,96,1.9,.9,18),(55,1616,82,.04,.024,24)],
+            lock(g,[(1,1692,39,.34,.1,6),(8,1697,55,5.5,2.,10),
+                  (18,1686,73,7,1.7,9),(27,1664,90,8.9,1.7,10),
+                  (34,1642,97,7.2,1.35,14),(42,1626,94,3.9,.9,18),(57,1612,75,.04,.024,24)],
                   side,1.02,18,52,1,3.3)
-            wisp(g,[(1,1705,40,.08),(12,1712-side*2,52,.33),(28,1705-side*2,61,.39),
-                (47,1689,64,.33),(58,1671,61,.01)],side,'8b658e' if side<0 else 'e0badd')
-        wisp(g,[(-2,1706,45,.02),(-14,1716,58,.32),(-37,1706,72,.41),
-              (-49,1686,74,.24),(-58,1666,68,.015)],1,'bc8caf')
+            wisp(g,[(1,1690,35,.08),(12,1695-side*2,52,.27),(28,1688-side*2,65,.34),
+                (47,1677,74,.27),(58,1660,71,.01)],side,'8b658e' if side<0 else 'e0badd')
+        wisp(g,[(-2,1693,36,.02),(-14,1697,55,.29),(-37,1689,72,.32),
+              (-49,1676,75,.23),(-58,1656,68,.015)],1,'bc8caf')
         # The narrow bed of the part is visible between the paired panels.
         u,t=grid(12,45)
         z=53-109*t

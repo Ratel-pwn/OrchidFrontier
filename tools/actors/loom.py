@@ -155,9 +155,10 @@ class Loom:
             doc['asset']['extras']['maxHeadEditMm']=round(self.head_change,4)
         from pigment import bake
         if self.name == 'moling':
-            from expression import prepare_face, export_face
-            prepare_face(self)
-        bake(self)
+            from visage import export_face
+            doc['asset']['extras'].update(self.provenance)
+        else:
+            bake(self)
         def acc(a,dtype,kind,normalized=False,limits=False):
             a=A(a,dtype=dtype)
             if not np.isfinite(a).all(): raise ValueError('Invalid accessor')
@@ -192,10 +193,13 @@ class Loom:
             # PBR factors are shared by the field and turntable assets.
             metal,rough,glow={'satin':(.03,.65,None),'metal':(.46,.32,None),'skin':(0,.94,None),
                 'brocade':(.04,.57,None),'locks':(.03,.58,None),'glass':(.03,.12,None),
-                'hair':(.02,.64,None),'ink':(0,.98,None),'gem':(.08,.2,[.002,.037,.056]),
+                'chiffon':(.01,.74,None),'hair':(.02,.64,None),'ink':(0,.98,None),'gem':(.08,.2,[.002,.037,.056]),
                 'ruby':(.12,.25,[.053,.001,.01]),'light':(0,.26,[.44,.76,1.0])}[mat]
             m=dict(name=mat,pbrMetallicRoughness={'metallicFactor':metal,'roughnessFactor':rough},doubleSided=True)
             if glow: m['emissiveFactor']=glow
+            if mat=='chiffon':
+                m.update(alphaMode='BLEND')
+                m['pbrMetallicRoughness']['baseColorFactor']=[1.,1.,1.,.62]
             if mat=='glass':
                 m.update(alphaMode='BLEND',doubleSided=False)
                 m['pbrMetallicRoughness']['baseColorFactor']=[1.,1.,1.,.31]
@@ -248,8 +252,10 @@ class Loom:
             for (bone,path),(ts,values) in tracks.items():
                 key=tuple(ts)
                 if key not in times: times[key]=acc(ts*dur,'f','SCALAR',limits=True)
-                channels.append(dict(sampler=len(samplers),target={'node':self.bones[bone][0],'path':path}))
-                samplers.append(dict(input=times[key],output=acc(values,'f','VEC4' if path=='rotation' else 'VEC3')))
+                target=len(nodes)-1 if path=='weights' else self.bones[bone][0]
+                kind={'rotation':'VEC4','weights':'SCALAR'}.get(path,'VEC3')
+                channels.append(dict(sampler=len(samplers),target={'node':target,'path':path}))
+                samplers.append(dict(input=times[key],output=acc(values,'f',kind)))
             doc['animations'].append(dict(name=name,samplers=samplers,channels=channels))
         doc['buffers']=[dict(byteLength=len(data))]
         raw=json.dumps(doc,separators=(',',':')).encode()

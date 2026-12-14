@@ -1,4 +1,224 @@
 {
+  "fit": {
+    "gloves": [
+      {
+        "side": -1,
+        "closed": true,
+        "levels_mm": [
+          910,
+          895,
+          879,
+          865,
+          860
+        ],
+        "contours": [
+          5,
+          4,
+          3,
+          2,
+          1
+        ]
+      },
+      {
+        "side": 1,
+        "closed": true,
+        "levels_mm": [
+          910,
+          895,
+          879,
+          865,
+          860
+        ],
+        "contours": [
+          5,
+          4,
+          3,
+          2,
+          1
+        ]
+      }
+    ],
+    "bottles": [
+      {
+        "name": "29_Phial1_0",
+        "gap_mm": 4.149
+      },
+      {
+        "name": "29_Phial1_1",
+        "gap_mm": 2.98
+      },
+      {
+        "name": "29_Phial-1_0",
+        "gap_mm": 8.061
+      },
+      {
+        "name": "29_Phial-1_1",
+        "gap_mm": 4.286
+      }
+    ]
+  },
+  "fit_issues": [],
+  "face_profile": {
+    "bridge_min_slope_change": 0.038,
+    "upper_to_lower_mm": 3.59,
+    "upper_to_philtrum_mm": 0.86,
+    "fringe_peak_height_mm": 1610,
+    "fringe_max_slope": 0.976
+  },
+  "body": {
+    "current": {
+      "limbs": [
+        {
+          "side": -1,
+          "upper": [
+            51.91,
+            54.08,
+            0.35
+          ],
+          "elbow": [
+            47.81,
+            45.75,
+            -8.71
+          ],
+          "forearm": [
+            57.94,
+            51.37,
+            -4.24
+          ],
+          "thigh": [
+            90.08,
+            107.98,
+            68.25
+          ],
+          "knee": [
+            65.18,
+            72.35,
+            77.09
+          ],
+          "calf": [
+            82.69,
+            91.21,
+            60.35
+          ]
+        },
+        {
+          "side": 1,
+          "upper": [
+            51.91,
+            54.08,
+            0.35
+          ],
+          "elbow": [
+            47.81,
+            45.75,
+            -8.71
+          ],
+          "forearm": [
+            57.94,
+            51.37,
+            -4.24
+          ],
+          "thigh": [
+            90.08,
+            107.98,
+            68.25
+          ],
+          "knee": [
+            65.18,
+            72.35,
+            77.09
+          ],
+          "calf": [
+            82.69,
+            91.21,
+            60.35
+          ]
+        }
+      ],
+      "jacket_front_mm": {
+        "1436": 46.9,
+        "1344": 125.12,
+        "1273": 100.72,
+        "1210": 97.04
+      }
+    },
+    "previous": {
+      "limbs": [
+        {
+          "side": -1,
+          "upper": [
+            51.91,
+            54.08,
+            0.35
+          ],
+          "elbow": [
+            47.81,
+            45.75,
+            -8.71
+          ],
+          "forearm": [
+            57.94,
+            51.37,
+            -4.24
+          ],
+          "thigh": [
+            90.08,
+            107.98,
+            68.25
+          ],
+          "knee": [
+            65.18,
+            72.35,
+            77.09
+          ],
+          "calf": [
+            82.69,
+            91.21,
+            60.35
+          ]
+        },
+        {
+          "side": 1,
+          "upper": [
+            51.91,
+            54.08,
+            0.35
+          ],
+          "elbow": [
+            47.81,
+            45.75,
+            -8.71
+          ],
+          "forearm": [
+            57.94,
+            51.37,
+            -4.24
+          ],
+          "thigh": [
+            90.08,
+            107.98,
+            68.25
+          ],
+          "knee": [
+            65.18,
+            72.35,
+            77.09
+          ],
+          "calf": [
+            82.69,
+            91.21,
+            60.35
+          ]
+        }
+      ],
+      "jacket_front_mm": {
+        "1436": 46.95,
+        "1344": 122.67,
+        "1273": 100.71,
+        "1210": 97.01
+      }
+    }
+  },
   "hooks": [
     {
       "side": -1,
@@ -62,48 +282,28 @@
     "peak_step_degrees": 2.77
   },
   "previous_eye": {
-    "x_mm": 36.28,
+    "x_mm": 35.66,
     "slope_in_degrees": [
-      -2.12,
-      34.61
+      -1.93,
+      33.32
     ],
-    "turn_span_mm": 0.0,
-    "peak_step_degrees": 24.18
+    "turn_span_mm": 4.588,
+    "peak_step_degrees": 2.77
   },
   "hair_span_px": {
     "previous": {
-      "1656": 277.0,
-      "1620": 344.5,
-      "1595": 327.5
+      "1656": 283.9,
+      "1620": 336.7,
+      "1595": 321.4
     },
     "current": {
       "1656": 283.9,
       "1620": 336.7,
-      "1595": 321.4
+      "1595": 317.5
     }
   },
   "vault": {
     "previous": [
-      {
-        "y": 1620,
-        "hair_diagonal": 1.227,
-        "front_fraction": 0.672,
-        "back_fraction": 0.65
-      },
-      {
-        "y": 1640,
-        "hair_diagonal": 1.232,
-        "front_fraction": 0.672,
-        "back_fraction": 0.65
-      },
-      {
-        "y": 1660,
-        "hair_diagonal": 1.202,
-        "front_fraction": 0.672,
-        "back_fraction": 0.65
-      }
-    ],
-    "current": [
       {
         "y": 1620,
         "hair_diagonal": 1.06,
@@ -122,25 +322,45 @@
         "front_fraction": 0.601,
         "back_fraction": 0.686
       }
+    ],
+    "current": [
+      {
+        "y": 1620,
+        "hair_diagonal": 1.038,
+        "front_fraction": 0.643,
+        "back_fraction": 0.67
+      },
+      {
+        "y": 1640,
+        "hair_diagonal": 1.035,
+        "front_fraction": 0.593,
+        "back_fraction": 0.669
+      },
+      {
+        "y": 1660,
+        "hair_diagonal": 1.039,
+        "front_fraction": 0.601,
+        "back_fraction": 0.686
+      }
     ]
   },
   "boots": {
     "previous": [
       {
         "side": -1,
-        "span_mm": 272.92,
-        "front_y_mm": -1.311,
-        "heel_y_mm": 0.0,
-        "inner_edge_mm": 6.86,
-        "outside_mm": 85.81
+        "span_mm": 202.44,
+        "front_y_mm": 0.0,
+        "heel_y_mm": -0.022,
+        "inner_edge_mm": 0.65,
+        "outside_mm": 73.87
       },
       {
         "side": 1,
-        "span_mm": 272.92,
-        "front_y_mm": -1.311,
-        "heel_y_mm": 0.0,
-        "inner_edge_mm": 6.86,
-        "outside_mm": 85.81
+        "span_mm": 202.06,
+        "front_y_mm": 0.0,
+        "heel_y_mm": -0.022,
+        "inner_edge_mm": 0.65,
+        "outside_mm": 73.67
       }
     ],
     "current": [
@@ -162,12 +382,12 @@
       }
     ]
   },
-  "model_sha256": "e941e3ed589521379a8332962b257ffc983ff35565285ddd2a1072f74b8487dc",
+  "model_sha256": "0c447ae6f78a730a81f5e357e15302275c738a1679788aa09a6b6f741647c0b1",
   "reference_sha256": "071e6dac17f082bc634cabd47a13998f9eba7ce769054d4c15deb91d7954ac62",
-  "vertices": 825373,
-  "meshes": 92,
-  "triangles": 1609524,
-  "retouch_roundtrip_max_mm": 0.0,
+  "vertices": 1291817,
+  "meshes": 116,
+  "triangles": 2535488,
+  "retouch_roundtrip_max_mm": 3.725290298461914e-06,
   "reference_chin": 388,
   "model_chin_interval": [
     387,

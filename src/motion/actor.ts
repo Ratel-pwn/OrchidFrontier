@@ -84,6 +84,7 @@ class Swing {
 
 export class ActorMotion {
   private springs: Swing[] = []
+  private emotions = new Float64Array(5)
   private face = new Map<number[], Record<string, number>>()
   constructor(private actor: Puppet) {
     actor.model.traverse((node) => {
@@ -103,6 +104,8 @@ export class ActorMotion {
     add('Tresses', 0.22, 12, 0.68, 0.095, 0.038, 0.045)
     add('Ends', 0.2, 9, 0.56, 0.16, 0.06, 0.018)
     for (const side of [-1, 1]) {
+      add('Curl' + side, 0.19, 10, 0.62, 0.12, 0.051, 0.026)
+      add('Bottle' + (side === 1 ? 1 : 0), 0.12, 19, 0.59, 0.075, 0.031, 0.36)
       add('Drop' + side, 0.061, 24, 0.43, 0.29, 0.067, 0.78)
       add('Sash' + side, 0.21, 14, 0.62, 0.12, 0.044, 0.028)
       add('Silk' + side, 0.25, 10, 0.52, 0.19, 0.07, 0.018)
@@ -113,25 +116,48 @@ export class ActorMotion {
   }
   afterClip(dt: number, selection = 0, hit = false) {
     if (dt > 0 && dt <= 0.1) for (const spring of this.springs) spring.solve(dt)
+    else this.beforeClip(true)
     this.expression(dt, selection, hit)
   }
   expression(dt: number, selection: number, hit = false) {
     const { actions, current } = this.actor
     const time = actions[current].time
     const manual = expressions[selection][0]
-    const name = manual || (hit ? 'Concern' : current === 1 ? 'Surprise' : current >= 2 ? 'Focus' : 'Smile')
+    const name = manual || (hit ? 'Concern' : current >= 2 ? 'Focus' : 'Smile')
+    const phase = time / actions[current].getClip().duration
     let amount = 1
-    if (name === 'Speak') amount = 0.66 + 0.22 * Math.cos(14 * time) + 0.12 * Math.sin(22 * time)
-    else if (!manual && !hit) {
+    if (name === 'Speak') {
+      // Phrases separated by brief lip closures, sampled identically on seek.
+      const cycle = (time * 1.26) % 1
+      const syllable = (at: number, width: number) => Math.exp(-(((cycle - at) / width) ** 2))
+      amount = Math.min(
+        1,
+        0.08 + 0.71 * syllable(0.145, 0.091) + 0.89 * syllable(0.41, 0.12) + 0.56 * syllable(0.721, 0.092),
+      )
+    } else if (!manual && !hit) {
       // Idle, inspect, aim, run and the combined aim / run track.
       amount = [0.18 + 0.09 * Math.sin(1.31 * time), 0.38, 0.96, 0.56, 0.96][current]
     }
-    for (const [influences, dictionary] of this.face) {
-      const index = dictionary[name]
-      for (let i = 0; i < influences.length; i++) {
-        const goal = i === index ? amount : 0
-        influences[i] = dt > 0 ? T.MathUtils.damp(influences[i], goal, 17, dt) : goal
+    // The animation mixer writes all seven channels when a blink starts.
+    // Maintain independent emotion envelopes and leave both eyelids to the clip.
+    for (let i = 0; i < this.emotions.length; i++) {
+      let goal = expressions[i + 1][0] === name ? amount : 0
+      if (!manual && !hit && current === 1) {
+        const accent = (center: number, duration: number) => Math.exp(-(((phase - center) / duration) ** 2))
+        goal =
+          i === 1
+            ? 0.43 * accent(0.32, 0.125)
+            : i === 3
+              ? 0.48 * accent(0.55, 0.084)
+              : i === 0
+                ? 0.61 * accent(0.765, 0.092)
+                : 0
       }
+      this.emotions[i] = dt > 0 ? T.MathUtils.damp(this.emotions[i], goal, 17, dt) : goal
+    }
+    for (const [influences, dictionary] of this.face) {
+      for (let i = 0; i < this.emotions.length; i++)
+        influences[dictionary[expressions[i + 1][0]]] = this.emotions[i]
     }
   }
 }

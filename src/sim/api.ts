@@ -11,7 +11,9 @@ export type Input = {
   /** Local axes, positive forward and right. Held buttons except dodge, reload, e, q, interact (pressed edges). */
   forward?: number
   right?: number
+  /** View direction, independent of the character's facing. */
   yaw?: number
+  aim?: boolean
   sprint?: boolean
   fire?: boolean
   dodge?: boolean
@@ -19,11 +21,12 @@ export type Input = {
   e?: boolean
   q?: boolean
   interact?: boolean
-  origin?: Vec3
+  origin?: Vec3 | ((at: Point) => Vec3)
   direction?: Vec3
 }
 export type Actor = Point & { yaw: number; hp: number; maxHp: number; speed: number; hit: number }
 export type Player = Actor & {
+  viewYaw: number
   hero: HeroId
   shield: number
   ammo: number

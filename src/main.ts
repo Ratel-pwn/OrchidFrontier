@@ -140,7 +140,7 @@ async function enter(dest: 'game' | 'studio', roam = false, lead?: number) {
         book.load(prior.contracts)
       }
       if (lead !== undefined) game.switchHero(lead)
-      input.yaw = game.stage === 'boss' && prior?.main.checkpoint === 'ruins' ? 1.09 : 0
+      input.yaw = game.player.viewYaw
       input.pitch = game.stage === 'boss' ? 0.06 : -0.07
       input.shoulder = 1
       menus.tracking = null
@@ -275,8 +275,9 @@ function action(raw: string) {
     case 'tp':
       if (game.teleport(arg as Location)) {
         const view = VISTAS[arg as Location]
-        input.yaw = game.stage === 'roam' ? view.yaw : 0
+        input.yaw = game.player.viewYaw
         input.pitch = game.stage === 'roam' ? view.pitch : -0.08
+        field.resetView()
         menus.tracking = null
         close()
       }
@@ -339,8 +340,9 @@ function frame(now: number) {
         open('reward')
       }
       if (event.type === 'respawn') {
-        input.yaw = 0
-        input.pitch = -0.07
+        input.yaw = game.player.viewYaw
+        input.pitch = game.stage === 'boss' ? 0.06 : -0.07
+        field.resetView()
       }
     }
   }

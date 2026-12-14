@@ -131,7 +131,7 @@ export function chart(
   c.restore()
   dot(c, g.partner.x, g.partner.z, 1.2, '#70deea')
   c.translate(p.x, p.z)
-  c.rotate(p.yaw)
+  c.rotate(p.viewYaw)
   const beam = c.createRadialGradient(0, 0, 0, 0, 0, 16)
   beam.addColorStop(0, '#fffde278')
   beam.addColorStop(1, '#fffde200')
@@ -140,6 +140,7 @@ export function chart(
   c.arc(0, 0, 16, -2.24, -0.9)
   c.fillStyle = beam
   c.fill()
+  c.rotate(p.yaw - p.viewYaw)
   path(c, [0, -3, -1.9, 2.2, 0, 1.4, 1.9, 2.2, 0, -3], '#102a39', 0.9)
   path(c, [0, -3, -1.9, 2.2, 0, 1.4, 1.9, 2.2], '#fff8dd', 0, true)
 }

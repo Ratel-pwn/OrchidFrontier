@@ -94,6 +94,7 @@ export class Puppet {
   mixer: T.AnimationMixer
   actions: T.AnimationAction[]
   vial?: T.Object3D
+  private movingAim: T.AnimationAction
   current = 0
   charge = 0
   constructor(gltf: GLTF) {
@@ -108,12 +109,23 @@ export class Puppet {
     )
     // Keep the legs, cloth and trailing hair moving when the upper body takes aim.
     const running = this.actions[3].getClip()
-    const tracks = running.tracks.filter((t) => !/^(Head|Chest|Arm|Elbow|Wrist|Palm|Vial)/.test(t.name))
-    const castTracks = this.actions[2]
-      .getClip()
-      .tracks.filter((t) => /^(Head|Chest|Arm|Elbow|Wrist|Palm|Vial)/.test(t.name))
+    const aim = this.actions[2].getClip()
+    const upperBody = (track: T.KeyframeTrack) =>
+      /^(Head|Gaze|Chest|Arm|Elbow|Bend|Wrist|Digit|Tip|Palm|Vial|Blink|Face)/.test(track.name) ||
+      track.name.endsWith('.morphTargetInfluences')
+    // Keep the full breathing, blinking and hand cycle on its own clock.
+    // Sharing the 0.72 s leg loop cuts the 2.6 s aim clip mid-gesture.
     this.actions.push(
-      this.mixer.clipAction(new T.AnimationClip('stride', running.duration, [...tracks, ...castTracks])),
+      this.mixer.clipAction(
+        new T.AnimationClip(
+          'stride',
+          running.duration,
+          running.tracks.filter((t) => !upperBody(t)),
+        ),
+      ),
+    )
+    this.movingAim = this.mixer.clipAction(
+      new T.AnimationClip('moving aim', aim.duration, aim.tracks.filter(upperBody)),
     )
     this.actions[0].play()
   }
@@ -121,19 +133,31 @@ export class Puppet {
     if (index === this.current) return
     const prev = this.actions[this.current],
       next = this.actions[index]
-    next.reset().setEffectiveWeight(1).play()
-    if (fade > 0) {
-      prev.fadeOut(fade)
-      next.fadeIn(fade)
-    } else prev.stop()
+    const enter = (action: T.AnimationAction, time: number) => {
+      action.reset().setEffectiveWeight(1).play()
+      action.time = time
+      if (fade > 0) action.fadeIn(fade)
+    }
+    const leave = (action: T.AnimationAction) => {
+      if (fade > 0) action.fadeOut(fade)
+      else action.stop()
+    }
+    // Preserve the stance leg across aim toggles. Entering or leaving
+    // locomotion while aiming also retains the upper-body phase.
+    const time =
+      this.current >= 3 && index >= 3 ? prev.time : this.current === 4 && index === 2 ? this.movingAim.time : 0
+    if (index === 4) enter(this.movingAim, this.current === 2 ? prev.time : 0)
+    if (this.current === 4) leave(this.movingAim)
+    leave(prev)
+    enter(next, time)
     this.current = index
   }
   advance(a: Actor, dt: number, aim = false, dodge = false) {
     this.charge = Math.max(0, this.charge - dt)
     const moving = a.speed > 0.2
     this.play(dodge ? 3 : aim || this.charge > 0 ? (moving ? 4 : 2) : moving ? 3 : 0, 0.115)
-    this.actions[4].timeScale = T.MathUtils.clamp(a.speed / 5, 0.72, 1.45)
-    this.actions[3].timeScale = dodge ? 1.6 : T.MathUtils.clamp(a.speed / 5, 0.75, 1.5)
+    const cadence = dodge ? 1.6 : T.MathUtils.clamp(a.speed / 5, 0.75, 1.5)
+    this.actions[3].timeScale = this.actions[4].timeScale = cadence
     this.mixer.update(dt)
     this.root.position.set(a.x, 0.009, a.z)
     const d = Math.PI - a.yaw - this.root.rotation.y
@@ -178,6 +202,8 @@ export function portraits(renderer: T.WebGLRenderer, models: GLTF[]) {
   models.slice(0, 3).forEach((g, i) => {
     const p = new Puppet(g)
     scene.add(p.root)
+    cam.position.set(i === 0 ? 0.086 : 0.115, i === 0 ? 1.602 : 1.56, i === 0 ? 0.734 : 0.84)
+    cam.lookAt(0, i === 0 ? 1.574 : 1.545, 0)
     renderer.render(scene, cam)
     document.documentElement.style.setProperty('--p' + i, `url(${renderer.domElement.toDataURL()})`)
     scene.remove(p.root)

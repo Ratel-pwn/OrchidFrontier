@@ -21,16 +21,18 @@
     "腰后蝴蝶扣，两瓶靠近腰后，右手持青色试剂。正背视图冲突时不重复摆放。"
   ],
   "guidesMm": {
-    "chin": 1454,
-    "eye": 1545,
-    "crown": 1715
+    "chin": 1515,
+    "eye": 1595,
+    "crown": 1716
   },
   "expressions": [
     "Smile",
     "Focus",
     "Speak",
     "Surprise",
-    "Concern"
+    "Concern",
+    "BlinkLeft",
+    "BlinkRight"
   ],
   "actions": [
     "idle",

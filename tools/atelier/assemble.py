@@ -80,6 +80,10 @@ for screen in bpy.data.screens:
             v.region_3d.view_location=center
             v.region_3d.view_rotation=Euler((pi/2,0,0)).to_quaternion()
             v.region_3d.view_perspective='ORTHO'
+# A distinct face object name keeps Blender's auto-suffixes out of handoffs.
+face=next(o for o in scene.objects if o.type=='MESH' and o.data.shape_keys and not o.get('orchid_role'))
+face.name='Moling Face'
+scene.frame_end=round(4.8*scene.render.fps)
 bpy.ops.file.pack_all()
 target=OUT/'Moling.blend'
 bpy.ops.wm.save_as_mainfile(filepath=str(target),compress=True)
@@ -94,10 +98,22 @@ summary=dict(bones=len(rig.data.bones),actions=list(bpy.data.actions.keys()),
              meshes=[o.name for o in body],vertices=sum(len(o.data.vertices) for o in body),
              shapes=shapes,controlMeshes=len(cages),packed=[i.name for i in bpy.data.images if i.packed_file])
 print(summary)
-assert summary['bones']>=34 and rig.data.bones.get('Vial')
+assert summary['bones']==58 and rig.data.bones.get('Vial')
 assert all(any(k in name for name in summary['actions']) for k in ('idle','run','aim','inspect'))
-assert all(k in shapes for k in ('Smile','Focus','Speak','Surprise','Concern'))
+assert all(k in shapes for k in ('Smile','Focus','Speak','Surprise','Concern','BlinkLeft','BlinkRight'))
 assert len(cages)>=29 and len(summary['packed'])>=6
 assert all(im.packed_file for im in bpy.data.images if im.source=='FILE' and im.filepath)
 assert len(body)==2 and all(o.find_armature()==rig for o in body)
 (OUT/'blender.json').write_text(json.dumps(summary,indent=2),encoding='utf8')
+scene=bpy.context.scene
+scene.render.engine='BLENDER_WORKBENCH'
+scene.display.shading.light='STUDIO'
+scene.display.shading.color_type='VERTEX'
+scene.display.shading.show_specular_highlight=False
+scene.display.shading.show_cavity=True
+scene.display.shading.cavity_type='WORLD'
+scene.display.shading.curvature_ridge_factor=.4
+scene.render.resolution_x=640
+scene.render.resolution_y=960
+scene.render.filepath=str(OUT/'blender-check.png')
+bpy.ops.render.render(write_still=True)

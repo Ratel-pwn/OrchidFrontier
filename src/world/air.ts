@@ -52,11 +52,18 @@ export function atmosphere(scene: T.Scene) {
   const fill = new T.DirectionalLight(0xe4d7ff, 0.69)
   fill.position.set(4, 6, 7)
   scene.add(sun, sun.target, bounce, fill)
+  // Snap in light space. World-axis rounding moves static shadows by fractional texels.
+  const offset = new T.Vector3(-26, 43, -39)
+  const right = new T.Vector3().crossVectors(sun.up, offset).normalize()
+  const up = new T.Vector3().crossVectors(offset, right).normalize()
+  const texel = (sun.shadow.camera.right - sun.shadow.camera.left) / sun.shadow.mapSize.x
+  const snap = (n: number) => Math.round(n / texel) * texel - n
   const track = (pos: T.Vector3) => {
-    const x = Math.round(pos.x * 8) / 8,
-      z = Math.round(pos.z * 8) / 8
-    sun.target.position.set(x, 0, z)
-    sun.position.set(x - 26, 43, z - 39)
+    const target = sun.target.position.set(pos.x, 0, pos.z)
+    const dx = snap(target.dot(right)),
+      dy = snap(target.dot(up))
+    target.addScaledVector(right, dx).addScaledVector(up, dy)
+    sun.position.copy(target).add(offset)
   }
   track(new T.Vector3(0, 0, 22))
   return track

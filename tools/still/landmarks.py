@@ -82,9 +82,81 @@ def vault(d):
             front_fraction=round(float(np.max(x[z>.76])),3),
             back_fraction=round(float(np.max(x[z<-.76])),3)))
     return cuts
+def section(mesh,height):
+    """Intersect triangles with a horizontal plane, independent of ring spacing."""
+    points,indices=mesh
+    tri=points[indices]
+    y=tri[:,:,1]
+    tri=tri[(y.min(axis=1)<=height)&(y.max(axis=1)>height)]
+    a,b=tri.reshape(-1,3),np.roll(tri,-1,axis=1).reshape(-1,3)
+    crossed=(a[:,1]<=height)&(b[:,1]>height)
+    a,b=a[crossed],b[crossed]
+    if not len(a):raise ValueError(f'Empty section at {height} mm')
+    return a+(b-a)*((height-a[:,1])/(b[:,1]-a[:,1]))[:,None]
+
+def face_profile(scene):
+    """Side silhouette of the exported surfaces, not the guide curves."""
+    def depths(key,levels):
+        return np.array([section(scene[key],y)[:,2].max() for y in levels])
+    bridge=depths('01_Cranium__skin',range(1594,1569,-2))
+    # Include the actual depth of the lip relief. Separate it from the
+    # painted line at the seam and from the highlights on the nose.
+    upper,lower=depths('04_Lips__ink',[1548,1542])
+    base=depths('01_Cranium__skin',[1553])[0]
+    fall=depths('07_Curtains__locks',range(1680,1599,-5))
+    return dict(bridge_min_slope_change=round(float(np.min(np.diff(bridge,n=2))/2),3),
+                upper_to_lower_mm=round(float(upper-lower),2),
+                upper_to_philtrum_mm=round(float(upper-base),2),
+                fringe_peak_height_mm=int(1680-5*np.argmax(fall)),
+                fringe_max_slope=round(float(np.max(np.diff(fall))/5),3))
+
+def face_checks(d):
+    flags=[]
+    if d['bridge_min_slope_change']<-.045:flags.append('nasal bridge')
+    if not (2<d['upper_to_lower_mm']<5.5 and 0<d['upper_to_philtrum_mm']<2.8):
+        flags.append('lip relief')
+    if d['fringe_max_slope']>1.35 or not 1600<=d['fringe_peak_height_mm']<=1620:
+        flags.append('fringe arc')
+    return flags
+
+def articulation(scene,side):
+    arm=scene[f'18_Arm{side}__skin']
+    leg=scene[f'20_Leg{side}__skin']
+    def measure(mesh,y):
+        p=section(mesh,y)
+        return [round(float(k),2) for k in (np.ptp(p[:,0]),np.ptp(p[:,2]),p[:,2].max())]
+    return dict(side=side,upper=measure(arm,1280),elbow=measure(arm,1221),
+                forearm=measure(arm,1184),thigh=measure(leg,788),
+                knee=measure(leg,619),calf=measure(leg,507))
+
+def profile(scene):
+    jacket=scene['13_Jacket__satin']
+    return {str(y):round(float(section(jacket,y)[:,2].max()),2) for y in (1436,1344,1273,1210)}
+
+def body_checks(d):
+    flags=[]
+    for row in d['limbs']:
+        upper,elbow,forearm,thigh,knee,calf=[row[k] for k in ('upper','elbow','forearm','thigh','knee','calf')]
+        if not (42<elbow[0]<51 and elbow[0]+4<min(upper[0],forearm[0]) and
+                elbow[1]+2<min(upper[1],forearm[1])):
+            flags.append('elbow '+str(row['side']))
+        if not (59<knee[0]<70 and knee[0]+11<min(thigh[0],calf[0]) and knee[2]>calf[2]+10):
+            flags.append('knee '+str(row['side']))
+    p=d['jacket_front_mm']
+    if not (39<p['1436']<57 and 116<p['1344']<131 and 95<p['1273']<110 and 90<p['1210']<103):
+        flags.append('jacket profile')
+    return flags
+
+def body_measurements(scene):
+    return dict(limbs=[articulation(scene,s) for s in (-1,1)],jacket_front_mm=profile(scene))
+
 def compare(out):
     old,new=parts(out/'before.glb'),parts(out/'study.glb')
-    return dict(hooks=[earring(new,s) for s in (-1,1)],eye=eyelid(new),eye_mirrored=eyelid(new,-1),previous_eye=eyelid(old),
+    from fitcheck import evaluate
+    report,issues=evaluate(new)
+    return dict(fit=report,fit_issues=issues,face_profile=face_profile(new),
+                body={'current':body_measurements(new),'previous':body_measurements(old)},
+                hooks=[earring(new,s) for s in (-1,1)],eye=eyelid(new),eye_mirrored=eyelid(new,-1),previous_eye=eyelid(old),
                 hair_span_px={'previous':widths(old),'current':widths(new)},
                 vault={'previous':vault(old),'current':vault(new)},
                 boots={'previous':[sole(old,s) for s in (-1,1)],'current':[sole(new,s) for s in (-1,1)]})

@@ -16,6 +16,7 @@ Windows x64 版完整解压后启动 `幽兰边境.exe`。需要支持 WebGL 2 �
 
 | 操作 | 键位 |
 | --- | --- |
+| 环视角色 | 站定后移动鼠标，按 H 可隐藏界面 |
 | 行走、奔跑、闪避 | WASD、长按 Shift、轻按 Shift 或空格 |
 | 瞄准、射击、换弹、换肩 | 右键、左键、R、X |
 | 战技、终结技、切换出战 | E、Q、1 至 3 |
@@ -38,13 +39,23 @@ npm run dev
 
 浏览器打开 [本地开发地址](http://127.0.0.1:5185/)。`npm run build` 构建 `dist/`，`npm run preview` 在本机 4185 端口运行构建产物。静态资源使用相对路径，直接双击 HTML 会受到浏览器模块加载限制。
 
+## 默翎动态模型
+
+![默翎在角色鉴赏中的近景](docs/moling.jpg)
+
+进入「角色鉴赏」选择默翎，切到「近景」，保留「随动作」并播放「查看试剂」。她会抬手观察试剂，视线、眉眼和嘴角随之变化，药液亮起时会照亮指尖和脸颊。切到「特写」可以单独试微笑、专注、低语、惊讶和忧心。按「以默翎出战」进入学院。
+
+[可编辑带骨骼整模](release/Moling-Atelier.blend) · [鉴赏模型](public/actors/moling-hd.glb) · [出战模型](public/actors/moling.glb)
+
 ## 默翎静态精雕
 
 下载工程后，双击 [原画与模型对照页](release/Moling-Sculpt.html) 即可离线转动模型。用 Blender 4.5 打开 [静态整模](release/Moling-Sculpt.blend) 继续雕刻，或用其他三维工具查看 [分件 GLB](release/Moling-Sculpt.glb)。[静态精雕指南](docs/静态精雕.md) 包含回写与重建方法。执行 `npm run character:review` 可核对模型与对照资料是否配套，需要 Python 3.12。
 
-[全身对照](output/still/lineup.png) · [眼睑](output/still/eyes.png) · [俯视头型](output/still/crown.png) · [鞋靴](output/still/shoes.png)
+[静态展示](output/still/collection.png) · [背发](output/still/waves.png) · [肩袖](output/still/drape.png) · [手型](output/still/fingers.png) · [裙摆](output/still/train.png)
 
-游戏使用独立的 [带骨骼整模](release/Moling-Atelier.blend) 和 `public/actors/` 中的运行时资产。
+[全身对照](output/still/lineup.png) · [侧面身形](output/still/stance.png) · [肘部](output/still/elbow.png) · [膝盖](output/still/knee.png) · [关节灰模](output/still/planes.png) · [眼睑](output/still/eyes.png) · [俯视头型](output/still/crown.png) · [鞋靴](output/still/shoes.png)
+
+游戏模型由静态分件和面部控制网格生成。修改静态模型后按[默翎制作流程](docs/角色制作流程.md)重建两档并复测。
 
 ## 内容与资产
 

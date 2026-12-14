@@ -1,8 +1,8 @@
 import * as T from 'three'
 
 const strokes: Record<string, [number, number]> = {
-  skin: [0x8b4957, 0.00086],
-  locks: [0x382757, 0.00049],
+  skin: [0x8b4957, 0.00064],
+  locks: [0x382757, 0.00032],
   brocade: [0x20112d, 0.00089],
 }
 const inks = new Map<string, T.MeshBasicMaterial>()

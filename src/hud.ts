@@ -127,7 +127,7 @@ export class Hud {
     arrow.hidden =
       (g.stage === 'roam' && !tracking) || d < 2.8 || !!(g.combat && d < 21 && g.stage !== 'capture')
     if (!arrow.hidden) {
-      const a = Math.atan2(target.x - p.x, p.z - target.z) - p.yaw
+      const a = Math.atan2(target.x - p.x, p.z - target.z) - p.viewYaw
       const x = v.z > 1 ? (Math.sin(a) >= 0 ? 0.88 : -0.88) : clamp(v.x, -0.88, 0.88)
       arrow.style.left = 50 + x * 50 + '%'
       arrow.style.top = 50 - clamp(v.z > 1 ? 0 : v.y, -0.43, 0.68) * 50 + '%'

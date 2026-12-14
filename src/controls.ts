@@ -161,14 +161,15 @@ export class Controls {
     this.selector = -1
     this.radius = 0
   }
-  read(): Input {
+  read(dt: number): Input {
     const has = (k: string) => Number(this.keys.has(k))
     if (!document.pointerLockElement) {
-      this.yaw += (has('ArrowRight') - has('ArrowLeft')) * 0.032
-      this.pitch = clamp(this.pitch + (has('ArrowUp') - has('ArrowDown')) * 0.022, -1.18, 0.88)
+      this.yaw += (has('ArrowRight') - has('ArrowLeft')) * 1.92 * dt
+      this.pitch = clamp(this.pitch + (has('ArrowUp') - has('ArrowDown')) * 1.32 * dt, -1.18, 0.88)
     }
     const i = {
       yaw: this.yaw,
+      aim: this.aim,
       forward: has('KeyW') - has('KeyS'),
       right: has('KeyD') - has('KeyA'),
       fire: this.firing,

@@ -2,6 +2,8 @@ import * as T from 'three'
 import { buildWorld } from './world'
 import { getAsset, portraits, Puppet, softShadow } from './cast'
 import { ActorMotion } from './motion/actor'
+import { ThirdPersonCamera } from './motion/camera'
+import { bindVisibility, visibility } from './motion/occlusion'
 import { Encounters } from './encounters'
 import { INSTRUCTOR, Game, type GameEvent, type Vec3 } from './sim'
 import { clamp, Space } from './sim/space'
@@ -23,22 +25,17 @@ const up = new T.Vector3(0, 1, 0)
 type Effect = { root: T.Mesh<T.BufferGeometry, T.MeshBasicMaterial>; age: number; life: number; r: number }
 export class FieldView {
   scene = new T.Scene()
-  cam = new T.PerspectiveCamera(48, 1, 0.045, 560)
   world = buildWorld(this.scene)
-  private space = new Space(this.world.obstacles)
+  private orbit = new ThirdPersonCamera(new Space(this.world.obstacles))
+  readonly cam = this.orbit.camera
   private survey = new T.Group()
   private area = new Encounters(this.scene)
   private actors: Puppet[] = []
   private motion?: ActorMotion
   private scouts: Puppet[] = []
+  private coverage = new Map<Puppet, { value: number }>()
   private effects: Effect[] = []
-  private distance = 3
-  private zoom = 0
-  private shoulder = 1
-  private kick = 0
-  private ease = 0
   private lastHero = -1
-  private vec = new T.Vector3()
   constructor(private renderer: T.WebGLRenderer) {}
   async init(progress: (n: number) => void) {
     const jade = new T.MeshBasicMaterial({ color: 0xffe5a5, transparent: true, opacity: 0.92 })
@@ -86,6 +83,7 @@ export class FieldView {
       this.scouts.push(npc)
       this.scene.add(npc.root)
     }
+    for (const actor of [...this.actors, ...this.scouts]) this.coverage.set(actor, bindVisibility(actor.model))
   }
   showSurvey(p: { x: number; z: number } | null, time: number) {
     this.survey.visible = !!p
@@ -101,16 +99,18 @@ export class FieldView {
       fx.root.material.dispose()
     }
     this.effects = []
-    this.distance = 3.2
-    this.zoom = this.kick = 0
-    this.lastHero = -1
+    this.resetView()
     return new Game(this.world.obstacles, roam)
+  }
+  resetView() {
+    this.orbit.reset()
+    this.lastHero = -1
   }
   event(e: GameEvent) {
     if (e.type === 'shot') {
       const a = this.actors[e.hero]
       a.charge = 0.35
-      if (!e.ally) this.kick = 0.012
+      if (!e.ally) this.orbit.impulse()
       const m = a.vial?.getWorldPosition(new T.Vector3()) ?? v3(e.from),
         to = v3(e.to)
       const color = [0xb6f6ff, 0x92ffac, 0xffd381][e.hero]
@@ -149,39 +149,17 @@ export class FieldView {
     this.effects.push({ root, age: 0, life, r })
     return root
   }
-  private follow(dt: number, g: Game, c: Controls) {
-    const { cam } = this,
-      p = g.player
-    this.zoom = T.MathUtils.damp(this.zoom, c.aim ? 1 : 0, 17, dt)
-    this.kick = T.MathUtils.damp(this.kick, 0, 18, dt)
-    this.ease = T.MathUtils.damp(this.ease, p.speed > 7 ? 1 : 0, 7, dt)
-    const pitch = c.pitch + this.kick,
-      yaw = c.yaw
-    cam.fov = 48 - 12 * this.zoom + this.ease * 6
-    cam.aspect = this.renderer.domElement.width / this.renderer.domElement.height
-    cam.updateProjectionMatrix()
-    cam.rotation.set(pitch, -yaw, 0, 'YXZ')
-    const target = new T.Vector3(p.x, 1.6, p.z)
-    this.shoulder = T.MathUtils.damp(this.shoulder, c.shoulder, 16, dt)
-    const offset = this.vec
-      .set((0.54 - 0.11 * this.zoom) * this.shoulder, 0.18 - 0.09 * this.zoom, 3.2 - 1.85 * this.zoom)
-      .applyQuaternion(cam.quaternion)
-    const length = offset.length()
-    offset.normalize()
-    const nearest = Math.max(0.18, this.space.ray(target, offset, length + 0.14, 0.12) - 0.14)
-    this.distance = Math.min(nearest, T.MathUtils.damp(this.distance, nearest, 14, dt))
-    cam.position.copy(target).addScaledVector(offset, this.distance)
-    cam.updateMatrixWorld()
-  }
   frame(dt: number, g: Game, c: Controls, advance = true, onInteract?: () => boolean) {
-    this.follow(dt, g, c)
-    if (advance) {
-      const input = c.read()
+    const input = advance ? c.read(dt) : null
+    const { width, height } = this.renderer.domElement
+    this.orbit.prepare(dt, c, width / height)
+    if (input) {
       if (input.interact && onInteract?.()) input.interact = false
-      input.origin = this.cam.position
-      input.direction = this.cam.getWorldDirection(this.vec)
+      input.origin = this.orbit.originAt
+      input.direction = this.orbit.direction
       g.update(dt, input)
     }
+    this.orbit.place(g.player)
     const p = g.player,
       a = g.partner
     const swapped = this.lastHero !== p.hero
@@ -196,7 +174,6 @@ export class FieldView {
         motion?.beforeClip(swapped || !advance)
         actor.advance(self ? p : a, dt, self && c.aim, self && p.dodge > 0)
         motion?.afterClip(advance ? dt : 0, 0, (self ? p : a).hit > 0)
-        if (actor.root.position.distanceTo(this.cam.position) < 0.88) actor.root.visible = false
       }
     })
     // Academy patrols follow the two verges, leaving the demonstration lane free.
@@ -207,13 +184,20 @@ export class FieldView {
       const z = (north ? 10 : -21) + (north ? -1 : 1) * Math.min(31, leg * 1.72),
         x = i ? -3.8 : 3.8
       const d = Math.hypot(x - p.x, z - p.z)
-      npc.root.visible =
-        d < 34 && d > 1.25 && Math.hypot(x - this.cam.position.x, z - this.cam.position.z) > 1.25
+      npc.root.visible = d < 34
       if (npc.root.visible) {
         npc.advance({ x, z, yaw: north ? 0 : Math.PI, maxHp: 1, hp: 1, speed: leg < 18 ? 1.72 : 0, hit: 0 }, dt)
         npc.actions[3].timeScale = 0.46
       }
     })
+    for (const [actor, coverage] of this.coverage) {
+      if (actor.root.visible)
+        coverage.value = visibility(
+          this.cam.position,
+          p,
+          actor === this.actors[p.hero] ? p : actor.root.position,
+        )
+    }
     for (let i = this.effects.length - 1; i >= 0; i--) {
       const e = this.effects[i],
         u = (e.age += dt) / e.life

@@ -1,6 +1,6 @@
 const get=q=>document.querySelector(q)
 const el=id=>get('#'+id)
-let view='face',angle=0,idx=0,grey=false,only=false,overlay=false
+let view='body',angle=0,idx=0,grey=false,only=false,overlay=false,solo=false
 const active=(elem,flag)=>elem.setAttribute('aria-pressed',String(flag))
 const imgs=[new Image(),new Image()]
 function compose(){
@@ -18,8 +18,18 @@ function compose(){
     const sw=span*410/444
     return [1,ox-sw/2,ay-span/2,sw,span,(906-ay)*s,span*s,dx,dz]
  }
+ function bodyPatch(y,span,x,xSide){
+    const ox=side?xSide:x
+    const spec=patch(y,span,ox,side?0:(ox-268)*s,side?(674-ox)*s-38:0)
+    const width=span*420/524
+    spec[1]=ox-width/2;spec[3]=width
+    return spec
+ }
  const detailViews={
-    hands:side?patch(410,122,669,300,1):patch(410,122,427,306,0),
+    elbow:bodyPatch(279,150,367,669),
+    knee:bodyPatch(573,219,241,624),
+    stance:bodyPatch(294,397,268,674),
+    hands:side?patch(410,122,669,300,-25):patch(410,122,427,306,0),
     shoes:side?patch(839,175,613,0,79):patch(839,175,268,0,0),
     boots:side?patch(778,300,624,0,58):patch(778,300,268,0,0),
     eyes:[0,281,195,100,58,1595+10*28.7633/55,58*28.7633/55,61*28.7633/55,70],
@@ -40,6 +50,7 @@ function compose(){
  window.mask(only,only,idx)
  if(!only)window.tuck(idx,view==='ear')
  if(view==='hands'&&side)window.selectParts(idx,/^(18_Arm1|19_Glove1)/)
+ if(view==='knee'&&side)window.selectParts(idx,/^(20_Leg1|21_Boot1)/)
  if(detailViews[view]){
     const [i,sx,sy,rw,rh,ym,span,cx,cz]=detailViews[view]
     const k=Math.min(w/rw,h/rh)
@@ -79,7 +90,7 @@ function render(){
  document.querySelectorAll('[data-view]').forEach(b=>active(b,b.dataset.view===view))
  document.querySelectorAll('[data-angle]').forEach(b=>{
    const a=Number(b.dataset.angle)
-   b.hidden=crown?![0,44].includes(a):['boots','shoes','hands'].includes(view)?![0,90].includes(a):view==='face'?a===180:view==='ear'?a===180:view==='eyes'||view==='top'?a!==0:a===44
+   b.hidden=crown?![0,44].includes(a):['boots','shoes','hands','stance','elbow','knee'].includes(view)?![0,90].includes(a):view==='face'?a===180:view==='ear'?a===180:view==='eyes'||view==='top'?a!==0:a===44
    if(a===0)b.innerText=crown?'正俯视':view==='ear'?'耳钩':'正面'
    if(a===44)b.innerText=crown?'斜俯视':'斜侧'
    active(b,a===angle)
@@ -87,13 +98,17 @@ function render(){
  active(el('old'),idx===1);active(el('now'),idx===0)
  active(el('clay'),grey||only);active(el('isolate'),only)
  el('clay').disabled=only
- el('isolate').disabled=!crown&&view!=='face'
+ el('isolate').hidden=!crown&&view!=='face'
+ active(el('solo'),solo)
+ el('solo').textContent=solo?'返回对照':'只看模型'
+ el('merge').hidden=solo
  active(el('merge'),overlay)
  el('opacity').hidden=!overlay
  el('ref').style.opacity=overlay?el('opacity').value/100:1
- el('tag').innerText=crown?'本次精雕':only?'脸型':(idx?'上轮精雕':'本次精雕')+(view==='ear'?' · 已隐藏头发':'')
+ el('tag').innerText=crown?'本次精雕':only?'脸型':(idx?'上轮精雕':'本次精雕')+(view==='ear'?' · 已隐藏头发':view==='knee'&&angle===90?' · 已隐藏裙片':'')
  el('angles').hidden=view==='eyes'||view==='top'
  get('section').classList.toggle('merged',overlay)
+ get('section').classList.toggle('solo',solo)
  compose()
 }
 function start(){
@@ -102,6 +117,7 @@ function start(){
     view=b.dataset.view
     const shoes=v=>['shoes','boots'].includes(v)
     if(view==='crown'){angle=0;idx=0}
+    else if(view==='stance')angle=90
     else if(shoes(view)){if(!shoes(past))angle=90}
     else if(!['body','detail'].includes(past)||!['body','detail'].includes(view))angle=0
     if(view!=='face'&&view!=='crown')only=false
@@ -112,6 +128,7 @@ function start(){
  el('now').onclick=()=>{idx=0;render()}
  el('clay').onclick=()=>{grey=!grey;render()}
  el('isolate').onclick=()=>{only=!only;render()}
+ el('solo').onclick=()=>{solo=!solo;overlay=false;render()}
  el('merge').onclick=()=>{overlay=!overlay;render()}
  el('opacity').oninput=e=>el('ref').style.opacity=e.target.value/100
  el('reset').onclick=()=>render()

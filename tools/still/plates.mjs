@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import {gzipSync,gunzipSync} from 'node:zlib'
 import {build} from 'esbuild'
 import {chromium} from 'playwright'
 import {pathToFileURL} from 'node:url'
@@ -14,7 +15,12 @@ const script=(await build({entryPoints:[src+'studio.js'],bundle:true,write:false
 const old=fs.existsSync(out+'before.glb')?out+'before.glb':'public/actors/moling-hd.glb'
 const preset=process.argv[2]||'all'
 const both=['all','publish','survey','page'].includes(preset)
-const header=`<script>const CONFIG=${JSON.stringify(spec)},MODELS=['${model.toString('base64')}','${both?fs.readFileSync(old).toString('base64'):''}']</script>`
+function embed(bytes){
+ const packed=gzipSync(bytes,{level:6})
+ assert.ok(gunzipSync(packed).equals(bytes),'GLB compression round trip')
+ return packed.toString('base64')
+}
+const header=`<script>const CONFIG=${JSON.stringify(spec)},MODELS=['${embed(model)}','${both?embed(fs.readFileSync(old)):''}']</script>`
 const doc=`<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#f1e8e0}#stage{position:fixed;inset:0}canvas{display:block}</style><div id="stage"></div>${header}<script>${script}</script>`
 fs.writeFileSync(out+'proof.html',doc)
 if(both){
@@ -52,5 +58,39 @@ try{
   console.log(p)
  }
  for(const k of preset==='survey'?['face']:both?Object.keys(sets):preset.split(',')) {await sheet(k);if(both)await sheet(k,1)}
+ if(preset==='all'){
+   // Export a high-resolution display sheet directly from the three-dimensional scene.
+   const w=840,h=1632
+   await page.setViewportSize({width:w,height:h})
+   const data=await page.evaluate(({w,h})=>{
+     const output=document.createElement('canvas')
+     const gap=6
+     output.width=3*w+gap*2;output.height=h
+     const ctx=output.getContext('2d')
+     ctx.fillStyle='#fffbf6';ctx.fillRect(0,0,output.width,h)
+     for(const [i,[angle,cy,span,cz]] of [[25,854,1854,-23],[2,1443,608,0],[164,854,1854,-49]].entries()){
+       const x=i*(w+gap)
+       ctx.save();ctx.translate(x,0)
+       const shade=ctx.createRadialGradient(.38*w,.34*h,20,.45*w,.42*h,h*.73)
+       shade.addColorStop(0,'#fffaf1');shade.addColorStop(1,'#ddcdd7')
+       ctx.fillStyle=shade;ctx.fillRect(0,0,w,h)
+       if(i!==1){
+         const y=h*(.5+cy/span)
+         ctx.save();ctx.translate(w/2,y);ctx.scale(1,.089)
+         for(const r of [w*.36,w*.16]){
+           const blur=ctx.createRadialGradient(0,0,1,0,0,r)
+           blur.addColorStop(0,'rgba(61,35,67,.31)');blur.addColorStop(1,'rgba(61,35,67,0)')
+           ctx.fillStyle=blur;ctx.fillRect(-r,-r,2*r,2*r)
+         }
+         ctx.restore()
+       }
+       window.look([cy,span],angle,0,false,0,cz)
+       ctx.drawImage(document.querySelector('#stage canvas'),0,0,w,h)
+       ctx.restore()
+     }
+     return output.toDataURL().split(',')[1]
+   },{w,h})
+   fs.writeFileSync(out+'collection.png',Buffer.from(data,'base64'))
+ }
  assert.deepEqual(errs,[])
 }finally{await browser.close()}

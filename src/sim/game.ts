@@ -54,6 +54,7 @@ export class Game implements Simulation {
   stats = stats(0, this.gear)
   player: Player = {
     ...actor(0, 22, this.stats.hp),
+    viewYaw: 0,
     hero: 0,
     shield: 0,
     ammo: this.stats.maxAmmo,
@@ -317,7 +318,13 @@ export class Game implements Simulation {
     const p = this.player,
       a = this.partner
     const landing = this.stage === 'roam' ? VISTAS[this.checkpoint] : LANDINGS[this.checkpoint]
-    Object.assign(p, this.space.landing(landing, HERO_RADIUS), { yaw: 0, dodge: 0, speed: 0 })
+    const yaw =
+      this.stage === 'roam'
+        ? VISTAS[this.checkpoint].yaw
+        : this.stage === 'boss' && this.checkpoint === 'ruins'
+          ? 1.09
+          : 0
+    Object.assign(p, this.space.landing(landing, HERO_RADIUS), { yaw, viewYaw: yaw, dodge: 0, speed: 0 })
     Object.assign(a, this.space.landing({ x: p.x + 1.5, z: p.z + 1 }, HERO_RADIUS), {
       yaw: 0,
       speed: 0,
@@ -482,16 +489,16 @@ export class Game implements Simulation {
     }
     if (press && input.interact) this.interact()
 
-    p.yaw = input.yaw ?? p.yaw
+    p.viewYaw = input.yaw ?? p.viewYaw
     const forward = input.forward ?? 0,
       right = input.right ?? 0
     const move = Math.min(1, Math.hypot(forward, right))
-    const yaw = p.yaw + Math.atan2(right, forward)
+    const yaw = p.viewYaw + Math.atan2(right, forward)
     if (press && input.dodge && !p.dodgeCd) {
       p.dodgeCd = 2
       p.dodge = 0.28
       p.invuln = Math.max(p.invuln, 0.42)
-      this.dodgeYaw = move ? yaw : p.yaw + Math.PI / 2
+      this.dodgeYaw = move ? yaw : p.viewYaw + Math.PI / 2
       this.pulse(p, 1.7, 'dodge')
       this.demonstrate('dodge')
     }
@@ -506,6 +513,9 @@ export class Game implements Simulation {
       if (p.stamina >= 25) this.exhausted = false
     }
     const heading = p.dodge ? this.dodgeYaw : yaw
+    // Looking around at rest leaves both the actor and the party formation in place.
+    if (input.aim || input.fire || (press && ((input.e && !p.eCd) || (input.q && !p.qCd)))) p.yaw = p.viewYaw
+    else if (p.dodge || move) p.yaw = heading
     const speed = p.dodge ? 17 : this.stats.speed * move * (sprint ? 1.72 : input.fire ? 0.82 : 1)
     const before = point(p)
     const length = speed * (p.dodge ? Math.min(dt, p.dodge) : dt)
@@ -532,7 +542,7 @@ export class Game implements Simulation {
     this.shotCd += this.stats.interval
     p.ammo--
     const from = at(p, 1.32)
-    const origin = input.origin ?? from
+    const origin = typeof input.origin === 'function' ? input.origin(p) : (input.origin ?? from)
     const dir = unit(input.direction ?? { x: Math.sin(p.yaw), y: 0, z: -Math.cos(p.yaw) })
     let t = this.space.ray(origin, dir, 75)
     let victim: Foe | undefined

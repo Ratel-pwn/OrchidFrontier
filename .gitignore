@@ -22,6 +22,16 @@ dist/
 !/output/still/crown.png
 !/output/still/hands.png
 !/output/still/waist.png
+!/output/still/elbow.png
+!/output/still/knee.png
+!/output/still/stance.png
+!/output/still/planes.png
+!/output/still/waves.png
+!/output/still/plait.png
+!/output/still/fingers.png
+!/output/still/drape.png
+!/output/still/train.png
+!/output/still/collection.png
 !/output/still/comparison.json
 !/output/still/master.json
 !/output/still/viewer.json

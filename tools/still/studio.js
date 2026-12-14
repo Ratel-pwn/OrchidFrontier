@@ -14,7 +14,6 @@ function shade(m,idx){
  const hair=['hair','locks'].includes(m.name)
  const metal=m.name==='metal',skin=m.name==='skin',flat=['ink','light'].includes(m.name)
  const gem=['gem','ruby','glass'].includes(m.name),silk=m.name==='chiffon'
- const opts={mat:m.name}
  const mat=new T.ShaderMaterial({
  side:m.name==='glass'?T.FrontSide:T.DoubleSide,transparent:silk||m.name==='glass',depthWrite:!silk&&m.name!=='glass',
  vertexColors:true,
@@ -56,8 +55,11 @@ function shade(m,idx){
  c*=mix(vec3(.57,.52,.70),vec3(1.17,1.07,1.15),.5*smoothstep(-.25,.06,l)+.50*max(l,0.));
  float fibre=sin(73.*vt.x+sin(vt.y*10.))*sin(37.*vt.x+vt.y*3.);
  float edge=pow(clamp(dot(n,normalize(vec3(-1.,.39,-.03))),0.,1.),3.);
- c*=1.+.059*fibre;
- c+=vec3(1.,.68,.82)*(.52*edge+.032*max(fibre,0.));
+ float streak=.5+.5*sin(19.*vt.x+1.9*sin(5.*vt.y));
+ float gloss=pow(max(0.,1.-abs(n.y-.31-.104*streak)),8.);
+ c*=1.+.063*fibre;
+ c+=vec3(.26,.17,.24)*gloss*(.13+.47*streak+.2*fibre)*max(.15,q);
+ c+=vec3(1.,.68,.82)*(.38*edge+.018*max(fibre,0.));
  c+=vec3(.56,.42,.60)*(.12*rim+.013*pow(s,18.));
  #else
  c*=mix(cool,warm,q);
@@ -65,20 +67,28 @@ function shade(m,idx){
  c+=vec3(.241,.215,.30)*(band*.56+.49*pow(s,12.)+.15*rim);
  #endif
  #elif CHIFFON
- c*=mix(vec3(.73,.69,.88),vec3(1.11,1.04,1.08),q); alpha=.68+.21*rim;
+ c*=mix(vec3(.62,.53,.79),vec3(1.08,1.01,1.10),q); alpha=.59+.23*rim;
  #elif METAL
- c*=mix(vec3(.39,.34,.47),vec3(1.26,1.05,.91),q);
- c+=vec3(.49,.41,.31)*(pow(s,22.)+smoothstep(.86,.94,abs(n.y))*.7);
+ float glint=smoothstep(.79,.85,n.y)*.6+.61*pow(s,36.)+.31*pow(max(0.,-n.x),11.);
+ c*=mix(vec3(.27,.21,.32),vec3(1.24,1.09,1.06),q);
+ c+=vec3(.54,.42,.35)*glint;
  #elif GEM
  c*=.74+.42*q;
  c+=vec3(.94,.9,1.)*(pow(s,63.)+.28*rim);
  #if GLASS
- alpha=.18+.48*rim;
+ float shine=pow(max(0.,1.-abs(n.y-.34)),12.)*.66+pow(max(0.,1.-abs(n.x+.48)),15.)*smoothstep(-.23,.4,n.y);
+ c+=vec3(.81,.78,.94)*shine;
+ alpha=.21+.52*rim+.27*shine;
  #endif
  #elif FLAT
  c*=1.;
  #else
- c*=mix(cool,warm,q); c+=vec3(.079,.063,.104)*pow(s,16.);
+ #if BROCADE
+ c*=mix(vec3(.52,.43,.71),warm,.42*smoothstep(-.09,.15,l)+.58*clamp(.28+.81*l,0.,1.));
+ c+=vec3(.061,.036,.083)*pow(s,19.)+vec3(.034,.019,.037)*rim;
+ #else
+ c*=mix(cool,warm,q); c+=vec3(.061,.046,.084)*pow(s,21.);
+ #endif
  #endif
  c+=vec3(.36,.21,.14)*smoothstep(.21,1.,dot(n,normalize(vec3(-.7,.54,-.7))))*rim;
  }
@@ -100,7 +110,8 @@ new ResizeObserver(size).observe(div)
 async function load(bytes,idx){
  const b=atob(bytes),array=new Uint8Array(b.length)
  for(let j=0;j<b.length;j++)array[j]=b.charCodeAt(j)
- const gltf=await new GLTFLoader().parseAsync(array.buffer,'')
+ const stream=new Blob([array]).stream().pipeThrough(new DecompressionStream('gzip'))
+ const gltf=await new GLTFLoader().parseAsync(await new Response(stream).arrayBuffer(),'')
  const o=gltf.scene
  o.traverse(n=>{
     if(!n.isMesh)return

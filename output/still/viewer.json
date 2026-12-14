@@ -1,11 +1,20 @@
 {
   "shots": [
     "studio",
+    "solo",
+    "solo-side",
     "previous",
     "test-eyes",
     "test-ear",
     "ear-side",
     "test-top",
+    "test-stance",
+    "stance-alternate",
+    "test-elbow",
+    "elbow-alternate",
+    "test-knee",
+    "knee-alternate",
+    "knee-clay",
     "test-crown",
     "crown-plain",
     "test-hands",
@@ -22,11 +31,15 @@
     "pendant",
     "clay-view",
     "mobile",
+    "mobile-solo",
+    "mobile-stance",
+    "mobile-elbow",
+    "mobile-knee",
     "mobile-ear",
     "mobile-crown",
     "mobile-boots",
     "mobile-trace"
   ],
   "errors": [],
-  "page_sha256": "9a188c6881c5dd02830f9f040ff786eb6e5bd76a342a94e2694f716f4f87aab0"
+  "page_sha256": "b20e51c46c513ab70095c297e5cafc7fc0c21e186c1647066c2e9f3cf922973c"
 }

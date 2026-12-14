@@ -32,7 +32,10 @@ try {
   })
   const page = await browser.newPage()
   page.on('console', (e) => {
-    if (e.type() === 'error') errors.push(e.text())
+    if (e.type() === 'error') {
+      errors.push(e.text())
+      console.error(e.text())
+    }
   })
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('response', (r) => {
@@ -47,6 +50,7 @@ try {
   await page.goto('http://127.0.0.1:' + port + '/plate')
   await page.evaluate(async () => {
     const { Puppet, getAsset, portraitLights } = await import('/src/cast.ts')
+    const { ActorMotion } = await import('/src/motion/actor.ts')
     const { atmosphere } = await import('/src/world/air.ts')
     const T = await import('/node_modules/three/build/three.module.js')
     const studio = new T.Scene(),
@@ -71,15 +75,27 @@ try {
       renderer.setSize(width * poses.length, height)
       renderer.setScissorTest(true)
       for (let i = 0; i < poses.length; i++) {
-        const { yaw = 0, y = 1.54, d = 0.92, light = [-3, 4, 4], clip = 0, time = 0.76, turn = 0 } = poses[i]
+        const {
+          yaw = 0,
+          y = 1.576,
+          d = 0.92,
+          light = [-3, 4, 4],
+          clip = 0,
+          time = 0.76,
+          turn = 0,
+          x = 0,
+          pitch = 0,
+          expression = 0,
+        } = poses[i]
         puppet.root.rotation.y = yaw
         puppet.play(clip, 0)
         puppet.mixer.setTime(time)
+        new ActorMotion(puppet).expression(0, expression)
         const rotation = head.quaternion.clone()
         if (turn) head.rotateY(turn)
         key.position.set(...light)
-        camera.position.set(0, y, d)
-        camera.lookAt(0, y, 0)
+        camera.position.set(x, y + d * pitch, d)
+        camera.lookAt(x, y, 0)
         camera.aspect = width / height
         camera.updateProjectionMatrix()
         renderer.setViewport(i * width, 0, width, height)
@@ -90,7 +106,7 @@ try {
           // Probe the cheeks in bone space so the samples travel with the model.
           probes.push(
             [-1, 1].map((sign) => {
-              const point = head.localToWorld(new T.Vector3(sign * 0.033, 0.06, 0.087)).project(camera)
+              const point = head.localToWorld(new T.Vector3(sign * 0.026, 0.062, 0.078)).project(camera)
               const x = i * width + Math.round((1 + point.x) * width * 0.5),
                 y = Math.round((1 + point.y) * height * 0.5)
               const data = new Uint8Array(7 * 7 * 4)
@@ -113,8 +129,42 @@ try {
     }
   })
   const sets = {
+    // Follow the three views on the design sheets. Do not change model
+    // proportions or FOV between views, so silhouette errors remain visible.
+    likeness: {
+      width: 512,
+      height: 560,
+      poses: [0.045, -0.71, -1.535].map((yaw) => ({ yaw, y: 1.567, d: 0.655 })),
+    },
+    profile: {
+      width: 406,
+      height: 540,
+      poses: [-1.535, -1.12, 1.12, 1.535].map((yaw) => ({
+        yaw,
+        y: 1.602,
+        x: Math.sign(yaw) * 0.044,
+        d: 0.475,
+      })),
+    },
+    lips: {
+      width: 330,
+      height: 358,
+      poses: [0, 1, 3, 4, 5].map((expression, i) => ({
+        expression,
+        time: 0.325,
+        y: 1.547,
+        d: 0.231,
+        yaw: [-1.54, -0.55, -1.19, 1.49, 0][i],
+        x: [-0.067, -0.036, -0.065, 0.069, 0][i],
+      })),
+    },
+    figure: {
+      width: 576,
+      height: 941,
+      poses: [0.045, -1.535, Math.PI].map((yaw, i) => ({ yaw, y: 0.85, x: i === 1 ? 0.055 : 0, d: 3.59 })),
+    },
     portrait: { width: 565, height: 645, poses: [{}, { yaw: -0.46 }, { yaw: -1.24 }] },
-    near: { width: 705, height: 780, poses: [{ yaw: -0.46, y: 1.548, d: 0.79 }] },
+    near: { width: 705, height: 780, poses: [{ yaw: -0.46, y: 1.577, d: 0.79 }] },
     sun: {
       width: 430,
       height: 460,
@@ -123,7 +173,7 @@ try {
         [-3, 4, 4],
         [1, 3, 5],
         [6, 3, 1],
-      ].map((light) => ({ yaw: -0.16, y: 1.548, d: 0.86, light })),
+      ].map((light) => ({ yaw: -0.16, y: 1.577, d: 0.86, light })),
     },
     head: { width: 460, height: 490, poses: [-0.49, 0, 0.49].map((turn) => ({ light: [-6, 3, 3], turn })) },
     body: { width: 535, height: 920, poses: [0, -0.84, Math.PI].map((yaw) => ({ yaw, y: 0.84, d: 3.87 })) },
@@ -136,13 +186,54 @@ try {
       ],
     },
     pose: {
-      width: 542,
+      width: 738,
       height: 654,
       poses: [
         { yaw: 0.68, y: 1.41, d: 1.48, clip: 1, time: 1.59 },
-        { yaw: -1.25, y: 1.41, d: 1.52, clip: 2, time: 0.57 },
+        { yaw: -1.25, y: 1.36, d: 1.96, x: -0.075, clip: 2, time: 0.57 },
         { yaw: -0.46, y: 1.31, d: 1.81, clip: 3, time: 0.42 },
       ],
+    },
+    inspect: {
+      width: 470,
+      height: 588,
+      poses: [0.03, 0.32, 0.55, 0.765].map((t) => ({
+        clip: 1,
+        time: t * 4.2,
+        d: 1.37,
+        y: 1.445,
+        x: -0.1,
+        yaw: -0.12,
+      })),
+    },
+    stride: {
+      width: 586,
+      height: 675,
+      poses: [0, 0.22, 0.39, 0.69].map((t, i) => ({
+        clip: 3,
+        time: t * 0.72,
+        yaw: [-1.4, 0.08, 1.21, 2.83][i],
+        x: [0.06, 0, -0.05, 0][i],
+        d: 3.55,
+        y: 0.84,
+      })),
+    },
+    moving: {
+      width: 576,
+      height: 728,
+      asset: 0,
+      poses: [0.36, 0.74, 1.28, 2.12].map((time, i) => ({
+        clip: 4,
+        time,
+        yaw: [-0.9, -0.44, 0.68, 1.12][i],
+        d: 3.65,
+        y: 0.858,
+      })),
+    },
+    crown: {
+      width: 460,
+      height: 510,
+      poses: [0, 0.94, 2.56].map((yaw) => ({ yaw, d: 0.68, y: 1.57, pitch: 1.08 })),
     },
     field: {
       width: 510,

@@ -99,6 +99,7 @@ def build(args):
         call('node','tools/still/lineup.mjs')
         call('node','tools/still/details.mjs')
         call('node','tools/still/sections.mjs')
+        call('node','tools/still/joints.mjs')
         call(PY,'tools/still/audit.py')
         call(PY,'tools/still/test_landmarks.py')
         call('node','tools/still/check.mjs')

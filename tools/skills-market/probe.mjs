@@ -127,7 +127,7 @@ try {
     await page.screenshot({ path: output + name + '.png' })
     assert.deepEqual(errors, [])
     assert.equal(row.glError, 0)
-    assert.deepEqual(row.morphs, ['Smile', 'Focus', 'Speak', 'Surprise', 'Concern'])
+    assert.deepEqual(row.morphs, ['Smile', 'Focus', 'Speak', 'Surprise', 'Concern', 'BlinkLeft', 'BlinkRight'])
     assert.ok(row.calls > 0 && row.triangles > 0 && row.programs > 0)
     for (const clip of ['idle', 'run', 'aim', 'inspect']) assert.ok(Number.isFinite(row.clips[clip]))
     assert.ok(row.clips.inspect > 0.001, 'Vial anchor did not move during inspect')

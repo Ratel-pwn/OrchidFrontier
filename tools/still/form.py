@@ -55,6 +55,9 @@ class Study(Loom):
                         if name[:2]!='09':
                             from vault import dress_hair
                             dress_hair(p,name)
+                    if name=='06_Whorl':
+                        from vault import lay_fringe
+                        lay_fringe(p)
                     n=norm(p,t)
                     surfs[i]=(p,n,c,j,w,t,uv)
                 self.groups.setdefault(name,[]).append((mat,i))

@@ -34,7 +34,7 @@ try{
     for(const [key,y,span] of [['shoes',839,175],['boots',778,300],['hands',410,122],['waist',351,189]]){
        start(3,2)
        for(const [row,angle] of [[0,0],[1,key==='waist'?180:90]]){
-          const [ox,dx,dz]=key==='hands'?(row?[669,300,1]:[427,306,0]):key==='waist'?(row?[1103,0,0]:[268,0,0]):(row?[key==='shoes'?613:624,0,key==='shoes'?79:58]:[268,0,0])
+          const [ox,dx,dz]=key==='hands'?(row?[669,300,-25]:[427,306,0]):key==='waist'?(row?[1103,0,0]:[268,0,0]):(row?[key==='shoes'?613:624,0,key==='shoes'?79:58]:[268,0,0])
           const sw=span*w/h
           ctx.drawImage(im,ox-sw*.5,y-span/2,sw,span,0,h*row,w,h)
           for(const idx of [1,0]){

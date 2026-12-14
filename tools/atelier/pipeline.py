@@ -66,10 +66,14 @@ def measure(path,name):
     sizes={'triangles':tris,'bytes':path.stat().st_size}
     check(all(sizes[k]<=limit for k,limit in SPEC['targets'][name].items()),(name,sizes))
     check({a['name'] for a in doc['animations']}==set(SPEC['actions']),name+' clips')
+    extras=doc['asset']['extras']
+    check(extras['sculptSha256']==checksum('release/Moling-Sculpt.glb'),name+' sculpt mismatch')
+    check(extras['beltPhials']==2 and len(doc['skins'][0]['joints'])==58,name+' rig')
     face=next(m for m in doc['meshes'] if m['name']=='Face')
     check(face['extras']['targetNames']==SPEC['expressions'],name+' shapes')
     return {**sizes,'sha256':checksum(path),'bones':len(doc['skins'][0]['joints']),
-            'surfaces':doc['asset']['extras']['blenderSurfaces'],
+            'surfaces':extras['blenderSurfaces'],'studyLayers':extras['studyLayers'],
+            'sculptSha256':extras['sculptSha256'],
             'maxHeadEditMm':doc['asset']['extras']['maxHeadEditMm']}
 def outfit():
     if not (OUT/'source.sha256').is_file() or (OUT/'source.sha256').read_text()!=checksum(ART/'controls.blend'):
@@ -83,6 +87,7 @@ def outfit():
     env=dict(ORCHID_ACTORS_OUT=str(stage.resolve()),ORCHID_MESH_DIR=str(OUT.resolve()))
     call(PY,'tools/actors/make.py',*NAMES,**env)
     call('node','tools/actors/check.mjs',*NAMES,**env)
+    call('node','tools/motion/grip.mjs',stage)
     details={k:measure(stage/(k+'.glb'),k) for k in NAMES}
     # Keep previous files by digest. Only publish once both tiers passed.
     items=[(stage/(k+'.glb'),MODELS/(k+'.glb')) for k in NAMES]
@@ -115,6 +120,7 @@ def shade():
     call('node','tools/npr/check.mjs')
     return json.loads(Path('output/npr/verified/results.json').read_text())
 def motion():
+    call('node','tools/motion/grip.mjs')
     call('node','tools/motion/check.mjs')
     return json.loads(Path('output/motion/motion.json').read_text())
 def verify():

@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { VialLight } from './npr/vial'
 import { getAsset, portraitLights, Puppet, softShadow } from './cast'
 import { ActorMotion, expressions } from './motion/actor'
 import { HEROES } from './sim/content'
@@ -19,14 +20,16 @@ export class Studio {
   private angle = 0
   private distance = 4.48
   private y = 0.735
+  private elixir = new VialLight()
   private dust = new T.Group()
   private focus = new T.Vector3()
+  private flask = new T.Vector3()
   private dragging = false
   private request = 0
   constructor(private renderer: T.WebGLRenderer) {
     portraitLights(this.scene)
     const shadow = softShadow(0.72)
-    this.scene.add(shadow, this.dust)
+    this.scene.add(shadow, this.dust, this.elixir)
     const arr = []
     for (let i = 0; i < 200; i++) arr.push(Math.random() * 6 - 3, Math.random() * 4 - 1, -Math.random() * 3)
     const geo = new T.BufferGeometry()
@@ -169,6 +172,7 @@ export class Studio {
     const d =
       Math.max(this.distance, (this.distance * 0.82) / this.cam.aspect) +
       (innerHeight < 750 && this.distance >= 4 ? 0.28 : 0)
+    const examining = !!this.motion && this.pose === 1
     p.root.rotation.y = this.angle
     if (!this.paused && dt > 0) {
       this.dust.rotation.z += dt * 0.025
@@ -176,7 +180,12 @@ export class Studio {
       p.mixer.update(dt)
       this.motion?.afterClip(dt, this.expression)
     }
-    const at = this.focus.set(0, this.y, 0)
+    const phase = p.actions[this.pose].time / this.duration()
+    const drift = examining && this.view === 1 ? Math.sin(Math.PI * phase) ** 2 : 0
+    p.root.rotation.y += drift * 0.38
+    this.elixir.update(examining ? p.vial : undefined, phase, this.renderer.domElement.height)
+    const at = this.focus.set(-0.076 * drift, this.y + 0.007 * drift, 0)
+    if (this.motion && [1, 2, 4].includes(this.view)) at.y += 0.046
     if (this.view === 4) at.x = 0.048
     if (this.view === 6) {
       p.model.getObjectByName('Head')?.localToWorld(at.set(0, 0.08, 0.048))
@@ -186,8 +195,19 @@ export class Studio {
       p.vial.getWorldPosition(at)
       at.y += this.y - 1.17 - 0.011
     }
+    const distance = d * (1 - 0.18 * drift)
+    if (examining && this.view === 1 && p.vial) {
+      // Reserve the left third of a close-up for the expression controls.
+      // Use the depth of the bottle, not the head, for the perspective bound.
+      p.vial.getWorldPosition(this.flask)
+      const width = (distance - this.flask.z) * this.cam.aspect * 2 * Math.tan((this.cam.fov * Math.PI) / 360)
+      const limit = this.flask.x + width * 0.183
+      // Smooth the change from following the hand to following her face.
+      const correction = (at.x - limit + Math.hypot(at.x - limit, 0.024)) * 0.5
+      at.x = Math.max(-0.161, at.x - correction)
+    }
     this.cam.position.copy(at)
-    this.cam.position.z += d
+    this.cam.position.z += distance
     this.cam.lookAt(at)
     this.renderer.render(this.scene, this.cam)
     const t = p.actions[this.pose].time

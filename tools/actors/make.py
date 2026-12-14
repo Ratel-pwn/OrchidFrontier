@@ -35,6 +35,12 @@ def build(filename,animations):
     g.hair=palette[4:8]
     g.glove,g.velvet,g.cloth,g.accent,g.trim,g.silver,g.jade=palette[8:]
     g.male=who in ("moyu","tutor")
+    if who=='moling':
+        study = str(Path(__file__).resolve().parents[1]/'still')
+        if study not in sys.path: sys.path.insert(0,study)
+        from live import dress
+        dress(g,OUT/(filename+'.glb'),animations)
+        return
     rig(g)
     portrait(g)
     if g.male:
@@ -52,9 +58,6 @@ def build(filename,animations):
         skirt(g)
     if who=='yu': golden_halo(g)
     vial(g,[-271,848,33],1.05,'Vial',who=='tutor')
-    if who=='moling':
-        from atelier import attach
-        attach(g)
     g.save(OUT/(filename+'.glb'),animations)
 
 if __name__=='__main__':

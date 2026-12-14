@@ -75,12 +75,12 @@ try {
   await load()
   await click('view:1')
   await click('pose:1')
-  await take('inspect', 64)
+  await take('inspect', 106)
   await click('view:6')
   await click('pose:0')
   for (const i of [1, 2, 4, 5, 3]) {
     await click('expression:' + i)
-    await take('expression' + i, 24)
+    await take('expression' + i, 32)
   }
   await click('expression:0')
   await click('pose:1')
@@ -100,6 +100,9 @@ try {
   await page.mouse.up()
   await click('view:0')
   await take('atelier', 36)
+  await click('pose:3')
+  await take('stride', 54)
+  await click('pose:0')
   for (const n of [1, 2]) {
     await click('model:' + n)
     await wait(490)
@@ -115,7 +118,10 @@ try {
     if (i === 23) await press('f')
   })
   await page.keyboard.down('w')
-  await take('boulevard', 86)
+  await take('boulevard', 86, async (i) => {
+    if (i === 8) await page.mouse.down({ button: 'right' })
+    if (i === 76) await page.mouse.up({ button: 'right' })
+  })
   await page.keyboard.up('w')
   await press('p')
   await click('home')
