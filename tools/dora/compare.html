@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>默翎 · 材质对照</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #12121c;
+      color: #fcf2df;
+      font-family: 'Microsoft YaHei', sans-serif;
+    }
+    main {
+      max-width: min(95vw, 126vh);
+      margin: auto;
+      padding: 3vh 0;
+    }
+    header,
+    nav,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header,
+    footer {
+      justify-content: space-between;
+    }
+    h1 {
+      font-size: 24px;
+      margin: 0;
+      letter-spacing: 2px;
+    }
+    button,
+    a {
+      color: #e3dcf3;
+      font: inherit;
+      font-size: 14px;
+      background: #29283d;
+      border: 1px solid #514e69;
+      padding: 10px 16px;
+      border-radius: 4px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    button[aria-pressed='true'] {
+      background: #eed29d;
+      color: #1b1726;
+    }
+    p,
+    footer {
+      font-size: 14px;
+      color: #c4bfd2;
+      line-height: 1.75;
+    }
+    figure {
+      --cut: 50%;
+      margin: 16px 0;
+      position: relative;
+      background: #413d55;
+      overflow: hidden;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    #after,
+    figure:after,
+    input {
+      position: absolute;
+      inset: 0;
+    }
+    #after {
+      clip-path: inset(0 0 0 var(--cut));
+    }
+    figure:after {
+      content: '';
+      width: 1px;
+      background: #fcf2df;
+      left: var(--cut);
+      pointer-events: none;
+    }
+    input {
+      width: 100%;
+      height: 100%;
+      appearance: none;
+      cursor: ew-resize;
+      background: transparent;
+      margin: 0;
+      z-index: 2;
+    }
+    input::-webkit-slider-thumb {
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border: solid 3px #eed29d;
+      background: #191929;
+      border-radius: 50%;
+      transform: translateY(19vh);
+    }
+    figure span {
+      position: absolute;
+      top: 14px;
+      background: #181723de;
+      padding: 8px 13px;
+      font-size: 14px;
+    }
+    #left {
+      left: 14px;
+    }
+    #right {
+      right: 14px;
+    }
+  </style>
+  <main>
+    <header>
+      <h1>默翎 · 材质对照</h1>
+      <nav>
+        <button aria-pressed="true">网页版与 Dora</button><button aria-pressed="false">Dora 调校前后</button>
+      </nav>
+    </header>
+    <p>拖动分隔线查看发束、领口和刺绣。两边使用同一份高清模型、正面镜头和微笑表情，待机动作停在 12.5%。</p>
+    <figure>
+      <img id="base" src="web.png" alt="对照画面" /><img
+        id="after"
+        src="portrait.png"
+        alt="Dora 调校材质"
+      /><span id="left">网页 · 原有着色</span><span id="right">Dora · 调校材质</span>
+      <input type="range" min="0" max="100" value="50" aria-label="分隔线位置" />
+    </figure>
+    <footer>
+      <span id="note">网页版使用原有鉴赏灯光。两端的差异也包含布光和抗锯齿的影响。</span>
+      <nav><a href="field.png">学院实景</a><a href="boss.png">遗迹实景</a></nav>
+    </footer>
+  </main>
+  <script>
+    const buttons = document.querySelectorAll('button'),
+      bar = document.querySelector('input')
+    function move() {
+      document.querySelector('figure').style.setProperty('--cut', bar.value + '%')
+    }
+    bar.oninput = move
+    buttons.forEach(
+      (b, i) =>
+        (b.onclick = () => {
+          document.querySelector('#base').src = i ? 'original.png' : 'web.png'
+          document.querySelector('#left').textContent = i ? 'Dora · 原始材质' : '网页 · 原有着色'
+          document.querySelector('#note').textContent = i
+            ? '同一套 Dora 布光，仅切换粗糙度与金属度。'
+            : '网页版使用原有鉴赏灯光。两端的差异也包含布光和抗锯齿的影响。'
+          buttons.forEach((x) => x.setAttribute('aria-pressed', x === b))
+          bar.value = 50
+          move()
+        }),
+    )
+  </script>
+</html>

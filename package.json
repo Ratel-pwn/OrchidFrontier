@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dora:build": "node tools/dora/build.mjs",
+    "dora:install": "node tools/dora/build.mjs --install",
+    "dora:test": "node tools/dora/test.mjs",
     "dev": "vite --host 127.0.0.1 --port 5185",
     "build": "npm run check && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4185",
@@ -40,7 +43,8 @@
     "pngjs": "7.0.0",
     "prettier": "3.5.3",
     "tsx": "^4.20.5",
-    "typescript": "~5.8.2",
+    "typescript": "5.8.2",
+    "typescript-to-lua": "1.31.3",
     "vite": "^6.3.5"
   }
 }

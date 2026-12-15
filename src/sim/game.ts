@@ -32,7 +32,7 @@ import {
   TARGET,
   stats,
 } from './content'
-import { along, at, bearing, cylinder, dist, Space, unit, yawTo } from './space'
+import { lengthOf, along, at, bearing, cylinder, dist, Space, unit, yawTo } from './space'
 import { validChoice, validSave } from './checkpoint'
 
 const HERO_RADIUS = 0.3
@@ -197,7 +197,7 @@ export class Game implements Simulation {
     p.hp = (p.hp / p.maxHp) * this.stats.hp
     p.maxHp = this.stats.hp
     if (previous.maxAmmo !== this.stats.maxAmmo) {
-      p.ammo = !this.combat && !p.reload ? this.stats.maxAmmo : Math.min(this.stats.maxAmmo, p.ammo)
+      p.ammo = !this.combat && p.reload === 0 ? this.stats.maxAmmo : Math.min(this.stats.maxAmmo, p.ammo)
     }
   }
   order(order: Order) {
@@ -207,7 +207,7 @@ export class Game implements Simulation {
   }
 
   private interact() {
-    if (!this.prompt) return
+    if (this.prompt === '') return
     if (nearby(this.player, STATION, 5)) {
       const t = this.training
       if (t.phase === 'ready' && t.demo) {
@@ -417,13 +417,13 @@ export class Game implements Simulation {
         this.spawn(2, -71, false, true)
         this.notify('最后一波 · 守住光圈')
       }
-      if (this.capture === 100 && !this.enemies.length) {
+      if (this.capture === 100 && this.enemies.length === 0) {
         this.stage = 'ruins'
         this.populate()
         this.notify('中继台已上线 · 追踪东部遗迹的异常信号')
         this.changed()
       }
-    } else if (!this.enemies.length) {
+    } else if (this.enemies.length === 0) {
       switch (this.stage) {
         case 'valley':
           this.stage = 'capture'
@@ -479,9 +479,9 @@ export class Game implements Simulation {
     p.invuln = decay(p.invuln, dt)
     p.eCd = decay(p.eCd, dt)
     p.qCd = decay(p.qCd, dt)
-    if (p.reload) {
+    if (p.reload > 0) {
       p.reload = decay(p.reload, dt)
-      if (!p.reload) p.ammo = this.stats.maxAmmo
+      if (p.reload === 0) p.ammo = this.stats.maxAmmo
     }
     if (!this.combat) {
       heal(p, dt * 9)
@@ -492,47 +492,48 @@ export class Game implements Simulation {
     p.viewYaw = input.yaw ?? p.viewYaw
     const forward = input.forward ?? 0,
       right = input.right ?? 0
-    const move = Math.min(1, Math.hypot(forward, right))
+    const move = Math.min(1, lengthOf(forward, right))
     const yaw = p.viewYaw + Math.atan2(right, forward)
-    if (press && input.dodge && !p.dodgeCd) {
+    if (press && input.dodge && p.dodgeCd === 0) {
       p.dodgeCd = 2
       p.dodge = 0.28
       p.invuln = Math.max(p.invuln, 0.42)
-      this.dodgeYaw = move ? yaw : p.viewYaw + Math.PI / 2
+      this.dodgeYaw = move > 0 ? yaw : p.viewYaw + Math.PI / 2
       this.pulse(p, 1.7, 'dodge')
       this.demonstrate('dodge')
     }
-    const sprint = input.sprint && move && !p.dodge && !this.exhausted && !input.fire
+    const sprint = input.sprint && move > 0 && p.dodge === 0 && !this.exhausted && !input.fire
     if (sprint) {
       p.stamina = Math.max(0, p.stamina - dt * 15)
       this.recoverIn = 0.65
-      if (!p.stamina) this.exhausted = true
+      if (p.stamina === 0) this.exhausted = true
     } else {
       this.recoverIn = decay(this.recoverIn, dt)
-      if (!this.recoverIn) p.stamina = Math.min(100, p.stamina + dt * 24)
+      if (this.recoverIn === 0) p.stamina = Math.min(100, p.stamina + dt * 24)
       if (p.stamina >= 25) this.exhausted = false
     }
-    const heading = p.dodge ? this.dodgeYaw : yaw
+    const heading = p.dodge > 0 ? this.dodgeYaw : yaw
     // Looking around at rest leaves both the actor and the party formation in place.
-    if (input.aim || input.fire || (press && ((input.e && !p.eCd) || (input.q && !p.qCd)))) p.yaw = p.viewYaw
-    else if (p.dodge || move) p.yaw = heading
-    const speed = p.dodge ? 17 : this.stats.speed * move * (sprint ? 1.72 : input.fire ? 0.82 : 1)
+    if (input.aim || input.fire || (press && ((input.e && p.eCd === 0) || (input.q && p.qCd === 0))))
+      p.yaw = p.viewYaw
+    else if (p.dodge > 0 || move > 0) p.yaw = heading
+    const speed = p.dodge > 0 ? 17 : this.stats.speed * move * (sprint ? 1.72 : input.fire ? 0.82 : 1)
     const before = point(p)
-    const length = speed * (p.dodge ? Math.min(dt, p.dodge) : dt)
+    const length = speed * (p.dodge > 0 ? Math.min(dt, p.dodge) : dt)
     if (length > 0) this.space.move(p, Math.sin(heading) * length, -Math.cos(heading) * length, HERO_RADIUS)
     p.speed = dist(p, before) / dt
     p.dodge = decay(p.dodge, dt)
-    if (p.dodge) return
-    if (press && input.e && !p.eCd) this.skill(false)
-    if (press && input.q && !p.qCd) this.skill(true)
-    if ((press && input.reload) || !p.ammo) this.reload()
+    if (p.dodge > 0) return
+    if (press && input.e && p.eCd === 0) this.skill(false)
+    if (press && input.q && p.qCd === 0) this.skill(true)
+    if ((press && input.reload) || p.ammo === 0) this.reload()
     if (!input.fire) this.requireTriggerRelease = false
-    if (input.fire && this.shotCd <= 1e-8 && !p.reload && !this.requireTriggerRelease) this.fire(input)
+    if (input.fire && this.shotCd <= 1e-8 && p.reload === 0 && !this.requireTriggerRelease) this.fire(input)
   }
 
   private reload() {
     const p = this.player
-    if (p.reload || p.ammo === this.stats.maxAmmo) return
+    if (p.reload > 0 || p.ammo === this.stats.maxAmmo) return
     p.reload = this.stats.reload
     this.events.push({ type: 'reload' })
   }
@@ -558,7 +559,7 @@ export class Game implements Simulation {
     if (Math.abs(dir.z) > 1e-6) {
       const plane = (TARGET.z - origin.z) / dir.z
       const sample = along(origin, dir, plane)
-      if (plane > 0 && plane < t && Math.hypot(sample.x - TARGET.x, sample.y - TARGET.y) <= 0.78) {
+      if (plane > 0 && plane < t && lengthOf(sample.x - TARGET.x, sample.y - TARGET.y) <= 0.78) {
         t = plane
         victim = undefined
         bullseye = true
@@ -567,7 +568,7 @@ export class Game implements Simulation {
     // Camera sees around cover more easily than the muzzle. Both segments must clear the wall.
     let to = along(origin, dir, t)
     const muzzleRay = bearing(from, to)
-    const length = Math.hypot(dist(from, to), to.y - from.y)
+    const length = lengthOf(dist(from, to), to.y - from.y)
     const stop = this.space.ray(from, muzzleRay, length)
     if (stop < length - 0.001) {
       to = along(from, muzzleRay, stop)
@@ -586,7 +587,7 @@ export class Game implements Simulation {
       this.requireTriggerRelease = true
       this.notify('亮靶命中 · 再做一次射击、战技或闪避')
     } else this.demonstrate('shot')
-    if (!p.ammo) this.reload()
+    if (p.ammo === 0) this.reload()
   }
 
   private damage(e: Foe, amount: number, ally = false, crit = false, position?: Vec3) {
@@ -595,8 +596,15 @@ export class Game implements Simulation {
     e.hit = 0.15
     e.alert = true
     this.combatTimer = 2.5
-    this.events.push({ type: 'hit', at: position ?? at(e, e.height * 0.68), amount, ally, crit, kill: !e.hp })
-    if (!e.hp) {
+    this.events.push({
+      type: 'hit',
+      at: position ?? at(e, e.height * 0.68),
+      amount,
+      ally,
+      crit,
+      kill: e.hp === 0,
+    })
+    if (e.hp === 0) {
       this.kills++
       this.pulse(e, e.radius * 2.3, 'damage')
     }
@@ -662,7 +670,7 @@ export class Game implements Simulation {
 
   private advanceFields(dt: number) {
     this.bloomCd = decay(this.bloomCd, dt)
-    if (this.bloomLeft && !this.bloomCd) {
+    if (this.bloomLeft > 0 && this.bloomCd === 0) {
       this.bloomLeft--
       this.bloomCd = 0.34
       this.pulse(this.player, 15, 'damage')
@@ -679,8 +687,8 @@ export class Game implements Simulation {
       }
       f.time = decay(f.time, dt)
     }
-    this.fields = this.fields.filter((f) => f.time)
-    if (this.player.shield && !this.fields.some((f) => f.kind === 'shield')) this.player.shield = 0
+    this.fields = this.fields.filter((f) => f.time > 0)
+    if (this.player.shield > 0 && !this.fields.some((f) => f.kind === 'shield')) this.player.shield = 0
   }
 
   private advancePartner(dt: number) {
@@ -690,10 +698,10 @@ export class Game implements Simulation {
     a.boosted = decay(a.boosted, dt)
     this.allyCd = decay(this.allyCd, dt)
     this.lessonCd = decay(this.lessonCd, dt)
-    if (a.revive) {
+    if (a.revive > 0) {
       this.volley = undefined
       a.revive = decay(a.revive, dt)
-      if (!a.revive) {
+      if (a.revive === 0) {
         a.hp = a.maxHp * 0.65
         this.notify('伙伴重新归队')
       } else return
@@ -702,7 +710,7 @@ export class Game implements Simulation {
     const candidates = this.enemies.filter((e) => e.hp > 0 && nearby(a, e, 16) && this.space.clear(a, e))
     const focus = a.order === 'focus' ? candidates.find((e) => e.id === this.lastHitId) : undefined
     const target = focus ?? candidates.sort((e, f) => dist(a, e) - dist(a, f))[0]
-    const danger = this.enemies.find((e) => e.windup && nearby(e.target, a, e.range + 0.5))
+    const danger = this.enemies.find((e) => e.windup > 0 && nearby(e.target, a, e.range + 0.5))
     const follow = {
       x: p.x + 1.8 * Math.cos(p.yaw) - Math.sin(p.yaw),
       z: p.z + 1.8 * Math.sin(p.yaw) + Math.cos(p.yaw),
@@ -732,11 +740,11 @@ export class Game implements Simulation {
         if (--burst.remaining === 0) this.volley = undefined
       }
     }
-    if (target && target.hp && nearby(a, target, 16) && this.space.clear(a, target)) {
+    if (target && target.hp > 0 && nearby(a, target, 16) && this.space.clear(a, target)) {
       a.yaw = yawTo(a, target)
-      if (this.training.learned && !this.lessonCd) this.imitate(this.training.learned, target)
-      if (!this.allyCd && target.hp > 0) {
-        this.allyCd = (a.order === 'focus' ? 0.58 : 0.78) * (a.boosted ? 0.53 : 1)
+      if (this.training.learned && this.lessonCd === 0) this.imitate(this.training.learned, target)
+      if (this.allyCd === 0 && target.hp > 0) {
+        this.allyCd = (a.order === 'focus' ? 0.58 : 0.78) * (a.boosted > 0 ? 0.53 : 1)
         this.allyShot(target, 12)
       }
     }
@@ -774,7 +782,7 @@ export class Game implements Simulation {
         }
         break
       case 'dodge': {
-        const side = this.training.triggers % 2 ? -1 : 1
+        const side = this.training.triggers % 2 === 1 ? -1 : 1
         const angle = yawTo(a, e) + (side * Math.PI) / 2
         this.pulse(a, 1.6, 'dodge')
         this.space.move(a, Math.sin(angle) * 3, -Math.cos(angle) * 3, HERO_RADIUS)
@@ -795,13 +803,13 @@ export class Game implements Simulation {
     const p = this.player,
       a = this.partner
     for (const e of this.enemies) {
-      if (!e.hp) continue
+      if (e.hp === 0) continue
       const boss = e.kind === 'guardian'
       e.hit = decay(e.hit, dt)
       e.slow = decay(e.slow, dt)
       e.attackCd = decay(e.attackCd, dt)
       e.speed = 0
-      const victim = !boss && a.hp && dist(e, a) + 1.5 < dist(e, p) ? a : p
+      const victim = !boss && a.hp > 0 && dist(e, a) + 1.5 < dist(e, p) ? a : p
       const distance = dist(e, victim)
       const visible = this.space.clear(e, victim)
       // A noisy squad draws nearby mutants around the relay, even when it blocks sight.
@@ -814,21 +822,22 @@ export class Game implements Simulation {
         e.windup = 0
         continue
       }
-      if (e.windup) {
+      if (e.windup > 0) {
         e.windup = decay(e.windup, dt)
-        if (!e.windup) {
+        if (e.windup === 0) {
           this.pulse(e.target, e.range, 'enemy')
           for (const actor of [p, a]) {
-            if (!actor.hp || !nearby(actor, e.target, e.range) || !this.space.clear(e.target, actor)) continue
+            if (actor.hp === 0 || !nearby(actor, e.target, e.range) || !this.space.clear(e.target, actor))
+              continue
             if (actor === p) {
-              if (p.invuln) continue
+              if (p.invuln > 0) continue
               const amount = boss ? 65 : 23
               p.hp = Math.max(0, p.hp - Math.max(0, amount - p.shield))
               p.shield = Math.max(0, p.shield - amount)
               this.events.push({ type: 'hurt' })
             } else {
               a.hp = Math.max(0, a.hp - (boss ? 49 : 17))
-              if (!a.hp) {
+              if (a.hp === 0) {
                 a.revive = 9
                 this.notify('伙伴负伤 · 9 秒后归队')
               }
@@ -840,7 +849,7 @@ export class Game implements Simulation {
         }
       } else {
         e.yaw = yawTo(e, victim)
-        if (visible && !e.attackCd && distance <= (boss ? 25 : 2.35)) {
+        if (visible && e.attackCd === 0 && distance <= (boss ? 25 : 2.35)) {
           e.strikes++
           const slam = boss && e.strikes % 3 === 0 && distance <= 5
           e.target = point(slam ? e : victim)
@@ -849,18 +858,18 @@ export class Game implements Simulation {
           e.windup = e.duration
         } else if (!visible || distance > (boss ? 3.8 : 1.5)) {
           const before = point(e)
-          const pace = (boss ? 2.8 : 3.55) * (e.slow ? 0.32 : 1)
+          const pace = (boss ? 2.8 : 3.55) * (e.slow > 0 ? 0.32 : 1)
           e.yaw = this.space.toward(e, victim, pace * dt, e.radius, this.time)
           e.speed = dist(e, before) / dt
         }
       }
       this.separate(e, p, HERO_RADIUS)
-      if (a.hp) this.separate(e, a, HERO_RADIUS)
+      if (a.hp > 0) this.separate(e, a, HERO_RADIUS)
       for (const other of this.enemies) {
-        if (other !== e && other.hp) this.separate(e, other, other.radius)
+        if (other !== e && other.hp > 0) this.separate(e, other, other.radius)
       }
     }
-    if (a.hp && nearby(a, p, HERO_RADIUS * 2)) {
+    if (a.hp > 0 && nearby(a, p, HERO_RADIUS * 2)) {
       const angle = yawTo(p, a)
       const delta = HERO_RADIUS * 2 - dist(a, p)
       this.space.move(a, Math.sin(angle) * delta, -Math.cos(angle) * delta, HERO_RADIUS)

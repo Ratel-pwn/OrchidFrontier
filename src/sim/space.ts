@@ -1,6 +1,8 @@
 import type { Obstacle, Point, Vec3 } from './api'
 
-export const dist = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.z - b.z)
+// All positions and velocities are bounded in world space.
+export const lengthOf = (x: number, y: number, z = 0) => Math.sqrt(x * x + y * y + z * z)
+export const dist = (a: Point, b: Point) => lengthOf(a.x - b.x, a.z - b.z)
 export const yawTo = (a: Point, b: Point) => Math.atan2(b.x - a.x, a.z - b.z)
 export const clamp = (v: number, low: number, high: number) => Math.max(low, Math.min(high, v))
 export const at = (p: Point, y = 0.1): Vec3 => ({ x: p.x, y, z: p.z })
@@ -10,7 +12,7 @@ export const along = (o: Vec3, v: Vec3, t: number): Vec3 => ({
   z: o.z + v.z * t,
 })
 export const unit = (v: Vec3): Vec3 => {
-  const length = Math.hypot(v.x, v.y, v.z)
+  const length = lengthOf(v.x, v.y, v.z)
   return length > 0 ? { x: v.x / length, y: v.y / length, z: v.z / length } : { x: 0, y: 0, z: -1 }
 }
 export const bearing = (from: Vec3, to: Vec3) => unit({ x: to.x - from.x, y: to.y - from.y, z: to.z - from.z })
@@ -64,7 +66,7 @@ const point = (i: number) => ({ x: (i % WIDTH) + MIN_X, z: Math.floor(i / WIDTH)
 
 export class Space {
   private routes = new WeakMap<Point, Route>()
-  private grids = new Map<number, Uint8Array>()
+  private grids = new Map<number, boolean[]>()
   constructor(readonly obstacles: readonly Obstacle[]) {}
 
   ray(o: Vec3, v: Vec3, limit: number, margin = 0) {
@@ -80,11 +82,11 @@ export class Space {
 
   /** Small fixed steps plus axis separation preserve wall sliding even when dashing. */
   move(p: Point, dx: number, dz: number, r: number) {
-    const steps = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.2))
+    const steps = Math.max(1, Math.ceil(lengthOf(dx, dz) / 0.2))
     for (let i = 0; i < steps; i++) {
       for (const axis of ['x', 'z'] as const) {
         const delta = (axis === 'x' ? dx : dz) / steps
-        if (!delta) continue
+        if (delta === 0) continue
         p[axis] += delta
         for (const b of this.obstacles) {
           if (b.h < 0.1 || Math.abs(p.x - b.x) >= b.w / 2 + r || Math.abs(p.z - b.z) >= b.d / 2 + r) continue
@@ -128,8 +130,8 @@ export class Space {
         route = { goal: { x: goal.x, z: goal.z }, path: this.route(p, goal, r), refresh: now + 0.9 }
         this.routes.set(p, route)
       }
-      while (route.path.length && dist(route.path[0], p) < 0.18) route.path.shift()
-      if (route.path.length) next = route.path[0]
+      while (route.path.length > 0 && dist(route.path[0], p) < 0.18) route.path.shift()
+      if (route.path.length > 0) next = route.path[0]
     } else this.routes.delete(p)
     const angle = yawTo(p, next)
     const length = Math.min(step, dist(p, next))
@@ -142,14 +144,14 @@ export class Space {
   private route(a: Point, b: Point, r: number) {
     let grid = this.grids.get(r)
     if (!grid) {
-      grid = new Uint8Array(SIZE)
-      for (let i = 0; i < SIZE; i++) grid[i] = Number(this.vacant(point(i), r))
+      grid = []
+      for (let i = 0; i < SIZE; i++) grid[i] = this.vacant(point(i), r)
       this.grids.set(r, grid)
     }
     const start = cell(a),
       end = cell(b)
-    const queue = new Int32Array(SIZE),
-      prev = new Int32Array(SIZE).fill(-1)
+    const queue: number[] = [],
+      prev: Record<number, number> = {}
     let best = start,
       distance = dist(point(start), b)
     prev[start] = start
@@ -157,7 +159,7 @@ export class Space {
     for (let i = 0, tail = 1; i < tail && best !== end; i++) {
       const cur = queue[i]
       for (const to of [cur - WIDTH, cur + WIDTH, cur - 1, cur + 1]) {
-        if (!grid[to] || prev[to] !== -1) continue
+        if (!grid[to] || prev[to] !== undefined) continue
         prev[to] = cur
         queue[tail++] = to
         const d = dist(point(to), b)

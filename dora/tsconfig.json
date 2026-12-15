@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "strict": true,
+    "types": [],
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "rootDir": "..",
+    "outDir": "../output/dora-rules"
+  },
+  "include": ["bridge.ts"],
+  "tstl": {
+    "luaTarget": "5.4",
+    "luaBundle": "Rules.lua",
+    "luaBundleEntry": "bridge.ts",
+    "luaLibImport": "require",
+    "noHeader": true,
+    "noImplicitSelf": true
+  }
+}
